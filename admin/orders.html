@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Sipariş Yönetimi | APEX GRID Admin</title>
+
+    <!-- TABLER CSS -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/css/tabler.min.css"
+    >
+
+    <style>
+
+        body {
+            background: #151515;
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .admin-sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            padding: 24px 15px;
+            background: #252525;
+            border-right: 1px solid #383838;
+        }
+
+        .admin-brand {
+            display: block;
+            margin-bottom: 30px;
+            color: #e10600;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .admin-sidebar .nav-link {
+            display: block;
+            padding: 13px 0;
+            color: #cccccc;
+        }
+
+        .admin-sidebar .nav-link:hover,
+        .admin-sidebar .nav-link.active {
+            color: #ff4545;
+        }
+
+        .admin-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .admin-topbar {
+            padding: 18px 24px;
+            background: #252525;
+            border-bottom: 1px solid #383838;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .admin-content {
+            padding: 30px 24px;
+        }
+
+        .order-card {
+            border-top: 3px solid #e10600;
+        }
+
+        .order-total {
+            color: #ff4545;
+            font-weight: 700;
+        }
+
+        .order-detail-cell {
+            background: #202020;
+            padding: 24px !important;
+        }
+
+        .status-select {
+            min-width: 150px;
+        }
+
+        .order-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        @media (max-width: 768px) {
+
+            .admin-layout {
+                flex-direction: column;
+            }
+
+            .admin-sidebar {
+                width: 100%;
+            }
+
+            .admin-sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px 20px;
+            }
+
+            .admin-content {
+                padding: 20px 15px;
+            }
+
+        }
+
+    </style>
+
+    <!-- DEMO ADMIN OTURUM KONTROLÜ -->
+    <script src="../assets/js/admin-session.js"></script>
+
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SOL MENÜ -->
+
+    <aside class="admin-sidebar">
+
+        <a class="admin-brand" href="index.html">
+            APEX GRID
+        </a>
+
+        <nav aria-label="Yönetim menüsü">
+
+            <a class="nav-link" href="index.html">
+                Dashboard
+            </a>
+
+            <a class="nav-link" href="products.html">
+                Ürün Yönetimi
+            </a>
+
+            <a class="nav-link" href="announcements.html">
+                Duyuru Yönetimi
+            </a>
+
+            <a class="nav-link" href="messages.html">
+                Gelen Mesajlar
+            </a>
+
+            <a class="nav-link" href="drivers.html">
+                Pilot Yönetimi
+            </a>
+
+            <a class="nav-link" href="calendar.html">
+                Yarış Takvimi Yönetimi
+            </a>
+
+            <a class="nav-link" href="corporate.html">
+                Kurumsal İçerikler
+            </a>
+
+            <a
+                class="nav-link active"
+                href="orders.html"
+                aria-current="page"
+            >
+                Sipariş Yönetimi
+            </a>
+
+            <hr>
+
+            <a class="nav-link" href="../index.html">
+                ← Kullanıcı Sitesine Dön
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- ANA ALAN -->
+
+    <div class="admin-main">
+
+        <header class="admin-topbar">
+
+            <strong>
+                APEX GRID Yönetim Paneli
+            </strong>
+
+            <span class="badge bg-red-lt">
+                DEMO ADMIN
+            </span>
+
+        </header>
+
+
+        <main class="admin-content">
+
+            <p class="text-danger fw-bold">
+                APEX GRID / SİPARİŞ YÖNETİMİ
+            </p>
+
+            <h1>Sipariş Yönetimi</h1>
+
+            <p class="text-secondary mb-4">
+                Müşteri siparişlerini görüntüleyin,
+                durumlarını güncelleyin ve demo
+                sipariş kayıtlarını yönetin.
+            </p>
+
+
+            <!-- SAYAÇLAR -->
+
+            <div class="row row-cards mb-4">
+
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <div class="card">
+
+                        <div class="card-body">
+
+                            <div class="text-secondary">
+                                Toplam Sipariş
+                            </div>
+
+                            <div
+                                class="h1 mb-0"
+                                id="totalOrders"
+                            >
+                                0
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <div class="card">
+
+                        <div class="card-body">
+
+                            <div class="text-secondary">
+                                Yeni Siparişler
+                            </div>
+
+                            <div
+                                class="h1 mb-0 text-warning"
+                                id="newOrders"
+                            >
+                                0
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <div class="card">
+
+                        <div class="card-body">
+
+                            <div class="text-secondary">
+                                Hazırlanıyor
+                            </div>
+
+                            <div
+                                class="h1 mb-0 text-info"
+                                id="preparingOrders"
+                            >
+                                0
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <div class="card">
+
+                        <div class="card-body">
+
+                            <div class="text-secondary">
+                                Tamamlanan
+                            </div>
+
+                            <div
+                                class="h1 mb-0 text-success"
+                                id="completedOrders"
+                            >
+                                0
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BİLGİLENDİRME -->
+
+            <div class="alert alert-info mb-4">
+
+                Siparişler eğitim amaçlıdır.
+
+                Gerçek ödeme alınmaz ve ürün gönderimi
+                yapılmaz. Test işlemlerinde örnek
+                müşteri bilgileri kullanın.
+
+            </div>
+
+
+            <!-- BOŞ SİPARİŞ UYARISI -->
+
+            <div
+                id="emptyOrders"
+                class="alert alert-warning d-none"
+            >
+                Henüz oluşturulmuş sipariş bulunmuyor.
+            </div>
+
+
+            <!-- SİPARİŞ TABLOSU -->
+
+            <section
+                id="ordersSection"
+                class="card order-card"
+            >
+
+                <div class="card-header">
+
+                    <h2 class="card-title">
+                        Gelen Siparişler
+                    </h2>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="table table-vcenter card-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Sipariş No</th>
+
+                                <th>Müşteri</th>
+
+                                <th>Tarih</th>
+
+                                <th>Tutar</th>
+
+                                <th>Durum</th>
+
+                                <th>İşlemler</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="ordersTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- TABLER JAVASCRIPT -->
+
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/js/tabler.min.js"></script>
+
+
+<!-- ORTAK SİPARİŞ VERİLERİ -->
+
+<script src="../assets/js/orders.js"></script>
+
+
+<!-- ADMIN SİPARİŞ İŞLEMLERİ -->
+
+<script>
+
+    const ordersTable =
+        document.getElementById("ordersTable");
+
+    const emptyOrders =
+        document.getElementById("emptyOrders");
+
+    const ordersSection =
+        document.getElementById("ordersSection");
+
+
+    // =======================================
+    // YARDIMCI FONKSİYONLAR
+    // =======================================
+
+    function formatPrice(price) {
+
+        return Number(price).toLocaleString("tr-TR") +
+            " TL";
+
+    }
+
+
+    function formatDate(value) {
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return "—";
+        }
+
+        return date.toLocaleString("tr-TR");
+
+    }
+
+
+    function createElement(tag, className, text) {
+
+        const element = document.createElement(tag);
+
+        if (className) {
+            element.className = className;
+        }
+
+        if (text !== undefined) {
+            element.textContent = String(text);
+        }
+
+        return element;
+
+    }
+
+
+    function createCell(text, className = "") {
+
+        return createElement(
+            "td",
+            className,
+            text
+        );
+
+    }
+
+
+    // =======================================
+    // SİPARİŞ SAYILARINI GÜNCELLE
+    // =======================================
+
+    function updateCounters(orders) {
+
+        document.getElementById("totalOrders")
+            .textContent = orders.length;
+
+        document.getElementById("newOrders")
+            .textContent = orders.filter(
+                order => order.status === "Yeni"
+            ).length;
+
+        document.getElementById("preparingOrders")
+            .textContent = orders.filter(
+                order => order.status === "Hazırlanıyor"
+            ).length;
+
+        document.getElementById("completedOrders")
+            .textContent = orders.filter(
+                order => order.status === "Tamamlandı"
+            ).length;
+
+    }
+
+
+    // =======================================
+    // SİPARİŞLERİ EKRANA YAZDIR
+    // =======================================
+
+    function renderOrders() {
+
+        const orders = window.apexOrders.getOrders();
+
+        ordersTable.replaceChildren();
+
+        updateCounters(orders);
+
+
+        // SİPARİŞ YOKSA
+
+        const isEmpty = orders.length === 0;
+
+        emptyOrders.classList.toggle(
+            "d-none",
+            !isEmpty
+        );
+
+        ordersSection.classList.toggle(
+            "d-none",
+            isEmpty
+        );
+
+        if (isEmpty) {
+            return;
+        }
+
+
+        // HER SİPARİŞ İÇİN SATIR OLUŞTUR
+
+        orders.forEach(function (order) {
+
+            const row = document.createElement("tr");
+
+            const customer = order.customer || {};
+
+
+            // SİPARİŞ NUMARASI
+
+            row.appendChild(
+                createCell(order.id || "—", "fw-bold")
+            );
+
+
+            // MÜŞTERİ
+
+            row.appendChild(
+                createCell(customer.name || "—")
+            );
+
+
+            // TARİH
+
+            row.appendChild(
+                createCell(formatDate(order.createdAt))
+            );
+
+
+            // TUTAR
+
+            row.appendChild(
+                createCell(
+                    formatPrice(order.total),
+                    "order-total"
+                )
+            );
+
+
+            // ===================================
+            // SİPARİŞ DURUMU
+            // ===================================
+
+            const statusCell =
+                document.createElement("td");
+
+            const statusSelect =
+                createElement(
+                    "select",
+                    "form-select form-select-sm status-select"
+                );
+
+            statusSelect.setAttribute(
+                "aria-label",
+                String(order.id) + " sipariş durumu"
+            );
+
+
+            window.apexOrders.statuses.forEach(
+                function (status) {
+
+                    const option =
+                        document.createElement("option");
+
+                    option.value = status;
+
+                    option.textContent = status;
+
+                    statusSelect.appendChild(option);
+
+                }
+            );
+
+
+            statusSelect.value = order.status;
+
+
+            statusSelect.addEventListener(
+                "change",
+                function () {
+
+                    const newStatus = statusSelect.value;
+
+                    try {
+
+                        const success =
+                            window.apexOrders.updateStatus(
+                                order.id,
+                                newStatus
+                            );
+
+                        if (!success) {
+
+                            alert(
+                                "Sipariş durumu güncellenemedi."
+                            );
+
+                        }
+
+                    } catch (error) {
+
+                        console.error(error);
+
+                        alert(
+                            "Sipariş durumu kaydedilemedi."
+                        );
+
+                    }
+
+                    renderOrders();
+
+                }
+            );
+
+
+            statusCell.appendChild(statusSelect);
+
+            row.appendChild(statusCell);
+
+
+            // ===================================
+            // İŞLEM BUTONLARI
+            // ===================================
+
+            const actionsCell =
+                document.createElement("td");
+
+            const actions =
+                createElement(
+                    "div",
+                    "order-actions"
+                );
+
+
+            // DETAY BUTONU
+
+            const detailsButton =
+                createElement(
+                    "button",
+                    "btn btn-outline-info btn-sm",
+                    "Detay"
+                );
+
+            detailsButton.type = "button";
+
+            detailsButton.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+
+            // SİL BUTONU
+
+            const deleteButton =
+                createElement(
+                    "button",
+                    "btn btn-outline-danger btn-sm",
+                    "Sil"
+                );
+
+            deleteButton.type = "button";
+
+
+            actions.appendChild(detailsButton);
+
+            actions.appendChild(deleteButton);
+
+            actionsCell.appendChild(actions);
+
+            row.appendChild(actionsCell);
+
+
+            // ===================================
+            // SİPARİŞ DETAY SATIRI
+            // ===================================
+
+            const detailRow =
+                document.createElement("tr");
+
+            detailRow.className = "d-none";
+
+            const detailCell =
+                document.createElement("td");
+
+            detailCell.colSpan = 6;
+
+            detailCell.className =
+                "order-detail-cell";
+
+
+            // DETAY BAŞLIĞI
+
+            detailCell.appendChild(
+                createElement(
+                    "h3",
+                    "h4 mb-3",
+                    "Sipariş Detayları"
+                )
+            );
+
+
+            // E-POSTA
+
+            detailCell.appendChild(
+                createElement(
+                    "p",
+                    "mb-2",
+                    "E-posta: " +
+                    (customer.email || "—")
+                )
+            );
+
+
+            // ADRES
+
+            const address =
+                createElement(
+                    "p",
+                    "mb-2",
+                    "Adres: " +
+                    (customer.address || "—")
+                );
+
+            address.style.whiteSpace = "pre-line";
+
+            detailCell.appendChild(address);
+
+
+            // SİPARİŞ NOTU
+
+            if (customer.note) {
+
+                const note =
+                    createElement(
+                        "p",
+                        "mb-3",
+                        "Sipariş Notu: " + customer.note
+                    );
+
+                note.style.whiteSpace = "pre-line";
+
+                detailCell.appendChild(note);
+
+            }
+
+
+            // ÜRÜNLER BAŞLIĞI
+
+            detailCell.appendChild(
+                createElement(
+                    "h4",
+                    "h5 mt-4 mb-3",
+                    "Sipariş Edilen Ürünler"
+                )
+            );
+
+
+            // ÜRÜN LİSTESİ
+
+            const itemList =
+                createElement(
+                    "ul",
+                    "list-group mb-3"
+                );
+
+
+            const items = Array.isArray(order.items)
+                ? order.items
+                : [];
+
+
+            items.forEach(function (item) {
+
+                const listItem =
+                    createElement(
+                        "li",
+                        "list-group-item"
+                    );
+
+                const productName =
+                    createElement(
+                        "strong",
+                        "",
+                        item.name || "Ürün"
+                    );
+
+                const productInfo =
+                    createElement(
+                        "div",
+                        "text-secondary small mt-1",
+                        "Beden: " + item.size +
+                        " | Adet: " + item.quantity +
+                        " | Birim Fiyat: " +
+                        formatPrice(item.price)
+                    );
+
+                const productTotal =
+                    createElement(
+                        "div",
+                        "fw-bold mt-2",
+                        "Ara Toplam: " +
+                        formatPrice(item.subtotal)
+                    );
+
+                listItem.appendChild(productName);
+
+                listItem.appendChild(productInfo);
+
+                listItem.appendChild(productTotal);
+
+                itemList.appendChild(listItem);
+
+            });
+
+
+            detailCell.appendChild(itemList);
+
+
+            // GENEL TOPLAM
+
+            detailCell.appendChild(
+                createElement(
+                    "p",
+                    "h3 text-danger",
+                    "Genel Toplam: " +
+                    formatPrice(order.total)
+                )
+            );
+
+
+            detailRow.appendChild(detailCell);
+
+
+            // ===================================
+            // DETAY AÇ / KAPAT
+            // ===================================
+
+            detailsButton.addEventListener(
+                "click",
+                function () {
+
+                    detailRow.classList.toggle("d-none");
+
+                    const isOpen =
+                        !detailRow.classList.contains(
+                            "d-none"
+                        );
+
+                    detailsButton.textContent =
+                        isOpen ? "Kapat" : "Detay";
+
+                    detailsButton.setAttribute(
+                        "aria-expanded",
+                        String(isOpen)
+                    );
+
+                }
+            );
+
+
+            // ===================================
+            // SİPARİŞ SİL
+            // ===================================
+
+            deleteButton.addEventListener(
+                "click",
+                function () {
+
+                    const approved = confirm(
+                        order.id +
+                        " numaralı sipariş silinsin mi?"
+                    );
+
+                    if (!approved) {
+                        return;
+                    }
+
+                    try {
+
+                        const deleted =
+                            window.apexOrders.deleteOrder(
+                                order.id
+                            );
+
+                        if (!deleted) {
+
+                            alert(
+                                "Sipariş bulunamadı."
+                            );
+
+                        }
+
+                    } catch (error) {
+
+                        console.error(error);
+
+                        alert(
+                            "Sipariş silinemedi."
+                        );
+
+                    }
+
+                    renderOrders();
+
+                }
+            );
+
+
+            // TABLOYA EKLE
+
+            ordersTable.appendChild(row);
+
+            ordersTable.appendChild(detailRow);
+
+        });
+
+    }
+
+
+    // SAYFA AÇILDIĞINDA
+
+    renderOrders();
+
+</script>
+<script src="../assets/js/admin-menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Duyuru Yönetimi | APEX GRID</title>
+
+    <!-- TABLER CSS -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/css/tabler.min.css"
+    >
+
+    <style>
+        .admin-logo {
+            color: #e10600;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .admin-logo:hover {
+            color: #ff4545;
+        }
+
+        .admin-card {
+            border-top: 3px solid #e10600;
+        }
+
+        .btn-danger {
+            background-color: #e10600;
+            border-color: #e10600;
+        }
+    </style>
+<!-- DEMO ADMIN OTURUM KONTROLÜ -->
+<script src="../assets/js/admin-session.js"></script>
+<script src="../assets/js/news-seed.js"></script>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- TABLER YONETIM MENUSU -->
+
+    <aside class="navbar navbar-vertical navbar-expand-lg"
+           data-bs-theme="dark">
+
+        <div class="container-fluid">
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#adminMenu"
+                aria-controls="adminMenu"
+                aria-expanded="false"
+                aria-label="Yönetim menüsünü aç">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <h1 class="navbar-brand">
+
+                <a href="index.html" class="admin-logo">
+                    APEX GRID
+                </a>
+
+            </h1>
+
+            <nav class="collapse navbar-collapse"
+                 id="adminMenu">
+
+                <ul class="navbar-nav pt-lg-3">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active"
+                           href="announcements.html">
+                            Duyuru Yönetimi
+                        </a>
+                        <a class="nav-link" href="messages.html">
+                            Gelen Mesajlar
+                        </a>
+                    </li>
+
+                    <li class="nav-item mt-4">
+                        <a class="nav-link" href="../index.html">
+                            ← Kullanıcı Sitesine Dön
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ANA ICERIK -->
+
+    <div class="page-wrapper">
+
+        <header class="navbar navbar-expand-md d-print-none">
+
+            <div class="container-xl">
+
+                <span class="fw-bold">
+                    APEX GRID Yönetim Paneli
+                </span>
+
+                <span class="badge bg-red-lt ms-auto">
+                    DEMO ADMIN
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- SAYFA BASLIGI -->
+
+        <div class="page-header">
+
+            <div class="container-xl">
+
+                <p class="text-danger fw-bold mb-2">
+                    APEX GRID / YÖNETİM
+                </p>
+
+                <h1 class="page-title">
+                    Duyuru Yönetimi
+                </h1>
+
+                <p class="text-secondary mt-3">
+                    Yeni duyuru oluşturun ve kayıtlı demo duyurularını yönetin.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <main class="page-body">
+
+            <div class="container-xl">
+
+                <div class="row row-cards">
+
+                    <!-- DUYURU EKLEME FORMU -->
+
+                    <div class="col-12 col-lg-5">
+
+                        <section class="card admin-card">
+
+                            <div class="card-header">
+
+                                <h2 class="card-title">
+                                    Yeni Duyuru Ekle
+                                </h2>
+
+                            </div>
+
+                            <div class="card-body">
+
+                                <form id="announcementForm">
+
+                                    <!-- BASLIK -->
+
+                                    <div class="mb-3">
+
+                                        <label
+                                            for="announcementTitle"
+                                            class="form-label">
+
+                                            Duyuru Başlığı
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="announcementTitle"
+                                            class="form-control"
+                                            placeholder="Duyuru başlığını yazın"
+                                            maxlength="120"
+                                            required>
+
+                                    </div>
+
+
+                                    <!-- TARIH -->
+
+                                    <div class="mb-3">
+
+                                        <label
+                                            for="announcementDate"
+                                            class="form-label">
+
+                                            Duyuru Tarihi
+                                        </label>
+
+                                        <input
+                                            type="date"
+                                            id="announcementDate"
+                                            class="form-control"
+                                            required>
+
+                                    </div>
+
+
+                                    <!-- ICERIK -->
+
+                                    <div class="mb-3">
+
+                                        <label
+                                            for="announcementContent"
+                                            class="form-label">
+
+                                            Duyuru İçeriği
+                                        </label>
+
+                                        <textarea
+                                            id="announcementContent"
+                                            class="form-control"
+                                            rows="5"
+                                            placeholder="Duyuru açıklamasını yazın"
+                                            required></textarea>
+
+                                    </div>
+
+
+                                    <!-- PDF -->
+
+                                    <div class="mb-3">
+
+                                        <label
+                                            for="announcementPdf"
+                                            class="form-label">
+
+                                            PDF Belgesi
+                                        </label>
+
+                                        <input
+                                            type="file"
+                                            id="announcementPdf"
+                                            class="form-control"
+                                            accept=".pdf,application/pdf">
+
+                                    </div>
+
+
+                                    <!-- WORD -->
+
+                                    <div class="mb-3">
+
+                                        <label
+                                            for="announcementWord"
+                                            class="form-label">
+
+                                            Word Belgesi
+                                        </label>
+
+                                        <input
+                                            type="file"
+                                            id="announcementWord"
+                                            class="form-control"
+                                            accept=".doc,.docx">
+
+                                    </div>
+
+
+                                    <!-- GORSEL -->
+
+                                    <div class="mb-4">
+
+                                        <label
+                                            for="announcementImage"
+                                            class="form-label">
+
+                                            Duyuru Görseli
+                                        </label>
+
+                                        <input
+                                            type="file"
+                                            id="announcementImage"
+                                            class="form-control"
+                                            accept="image/*">
+
+                                    </div>
+
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-danger w-100">
+
+                                        Duyuruyu Kaydet
+
+                                    </button>
+
+                                </form>
+
+                                <div
+                                    id="successMessage"
+                                    class="alert alert-success mt-3 d-none"
+                                    role="status">
+
+                                    Duyuru demo kaydına eklendi.
+
+                                </div>
+
+                                <p class="text-secondary small mt-3 mb-0">
+                                    Bu form eğitim amaçlıdır.
+                                    Seçilen dosyaların yalnızca adları
+                                    kaydedilir; dosyalar sunucuya yüklenmez.
+                                </p>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+
+                    <!-- DUYURU LISTESI -->
+
+                    <div class="col-12 col-lg-7">
+
+                        <section class="card admin-card">
+
+                            <div class="card-header">
+
+                                <h2 class="card-title">
+                                    Eklenen Demo Duyuruları
+                                </h2>
+
+                            </div>
+
+                            <div class="table-responsive">
+
+                                <table class="table table-vcenter card-table">
+
+                                    <thead>
+
+                                        <tr>
+                                            <th>Başlık</th>
+                                            <th>Tarih</th>
+                                            <th>İşlem</th>
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody id="announcementTable">
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                            <div class="card-footer text-secondary small">
+                                Kayıtlar bu tarayıcının yerel
+                                depolama alanında tutulur.
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+
+        <footer class="footer footer-transparent d-print-none">
+
+            <div class="container-xl">
+
+                <p class="text-secondary mb-0">
+                    © 2026 APEX GRID |
+                    Eğitim Amaçlı Yönetim Paneli
+                </p>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+</div>
+
+
+<!-- TABLER JAVASCRIPT -->
+
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/js/tabler.min.js"></script>
+
+
+<!-- DUYURU YONETIMI JAVASCRIPT -->
+
+<script>
+
+    const form = document.getElementById("announcementForm");
+
+    const announcementTable =
+        document.getElementById("announcementTable");
+
+    const successMessage =
+        document.getElementById("successMessage");
+
+    const storageKey = "apexAdminAnnouncements";
+
+
+    // KAYITLI DUYURULARI OKU
+
+    let savedAnnouncements = [];
+
+    try {
+
+        savedAnnouncements = JSON.parse(
+            localStorage.getItem(storageKey) || "[]"
+        );
+
+        if (!Array.isArray(savedAnnouncements)) {
+            savedAnnouncements = [];
+        }
+
+    } catch (error) {
+
+        savedAnnouncements = [];
+
+    }
+
+
+    // DOSYA ADINI AL
+
+    function getFileName(inputId) {
+
+        const input = document.getElementById(inputId);
+
+        if (input.files.length === 0) {
+            return "";
+        }
+
+        return input.files[0].name;
+
+    }
+
+
+    // TABLOYU GUNCELLE
+
+    function renderAnnouncements() {
+
+        announcementTable.replaceChildren();
+
+        if (savedAnnouncements.length === 0) {
+
+            const row = document.createElement("tr");
+
+            const cell = document.createElement("td");
+
+            cell.colSpan = 3;
+            cell.className = "text-secondary text-center py-4";
+            cell.textContent = "Henüz demo duyurusu eklenmedi.";
+
+            row.appendChild(cell);
+            announcementTable.appendChild(row);
+
+            return;
+
+        }
+
+
+        const sortedAnnouncements = [...savedAnnouncements].sort(
+            function(a, b) {
+                return b.date.localeCompare(a.date);
+            }
+        );
+
+
+        sortedAnnouncements.forEach(function(announcement) {
+
+            const row = document.createElement("tr");
+
+            const titleCell = document.createElement("td");
+
+            const title = document.createElement("div");
+            title.className = "fw-bold";
+            title.textContent = announcement.title;
+
+            const content = document.createElement("div");
+            content.className = "text-secondary small";
+            content.textContent = announcement.content;
+
+            const files = document.createElement("div");
+            files.className = "text-secondary small mt-1";
+
+            const fileNames = [
+                announcement.pdf,
+                announcement.word,
+                announcement.image
+            ].filter(Boolean);
+
+            files.textContent = fileNames.length
+                ? "Seçilen dosyalar: " + fileNames.join(", ")
+                : "Ek dosya seçilmedi";
+
+            titleCell.appendChild(title);
+            titleCell.appendChild(content);
+            titleCell.appendChild(files);
+
+
+            const dateCell = document.createElement("td");
+
+            dateCell.textContent = announcement.date;
+
+
+            const actionCell = document.createElement("td");
+
+            const deleteButton = document.createElement("button");
+
+            deleteButton.type = "button";
+            deleteButton.className = "btn btn-sm btn-outline-danger";
+            deleteButton.textContent = "Sil";
+
+            deleteButton.addEventListener("click", function() {
+
+                if (!confirm("Bu demo duyurusunu silmek istiyor musunuz?")) {
+                    return;
+                }
+
+                savedAnnouncements = savedAnnouncements.filter(
+                    function(item) {
+                        return item.id !== announcement.id;
+                    }
+                );
+
+                localStorage.setItem(
+                    storageKey,
+                    JSON.stringify(savedAnnouncements)
+                );
+
+                renderAnnouncements();
+
+            });
+
+
+            actionCell.appendChild(deleteButton);
+
+            row.appendChild(titleCell);
+            row.appendChild(dateCell);
+            row.appendChild(actionCell);
+
+            announcementTable.appendChild(row);
+
+        });
+
+    }
+
+
+    // FORM GONDERILDIGINDE
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const newAnnouncement = {
+
+            id: Date.now().toString(),
+
+            title: document.getElementById(
+                "announcementTitle"
+            ).value.trim(),
+
+            date: document.getElementById(
+                "announcementDate"
+            ).value,
+
+            content: document.getElementById(
+                "announcementContent"
+            ).value.trim(),
+
+            pdf: getFileName("announcementPdf"),
+
+            word: getFileName("announcementWord"),
+
+            image: getFileName("announcementImage")
+
+        };
+
+
+        savedAnnouncements.push(newAnnouncement);
+
+
+        // TARAYICIYA KAYDET
+
+        localStorage.setItem(
+            storageKey,
+            JSON.stringify(savedAnnouncements)
+        );
+
+
+        form.reset();
+
+        successMessage.classList.remove("d-none");
+
+        renderAnnouncements();
+
+    });
+
+
+    renderAnnouncements();
+
+</script>
+<script src="../assets/js/admin-menu.js"></script>
+</body>
+</html>

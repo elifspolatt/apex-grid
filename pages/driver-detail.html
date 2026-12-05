@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Pilot Detayı | APEX GRID</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/css/tabler.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/style.css"
+    >
+
+    <style>
+
+        .pilot-detail-card {
+            border-top: 4px solid var(--pilot-color, #e10600);
+        }
+
+        .pilot-photo-box {
+            min-height: 380px;
+
+            background: radial-gradient(
+                circle at center,
+                #34343c,
+                #141418
+            );
+
+            border-radius: 14px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            overflow: hidden;
+        }
+
+        .pilot-photo-box img {
+            width: 100%;
+            height: 380px;
+            object-fit: contain;
+        }
+
+        .pilot-photo-placeholder {
+            font-size: 100px;
+            font-weight: 900;
+            color: var(--pilot-color, #e10600);
+        }
+
+        .pilot-number {
+            font-size: 58px;
+            font-weight: 900;
+            color: var(--pilot-color, #e10600);
+        }
+
+        .pilot-stat {
+            border-top: 3px solid var(--pilot-color, #e10600);
+        }
+
+        .pilot-stat-value {
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        #pilotBiography {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 576px) {
+
+            .pilot-photo-box {
+                min-height: 280px;
+            }
+
+            .pilot-photo-box img {
+                height: 280px;
+            }
+
+            .pilot-number {
+                font-size: 42px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- ORTAK MENU -->
+
+    <header class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+        <div class="container-xl">
+
+            <a
+                class="navbar-brand"
+                href="../index.html">
+
+                APEX GRID
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="container-xl py-5">
+
+        <a
+            href="drivers.html"
+            class="btn btn-outline-secondary mb-4">
+
+            ← Pilotlara Dön
+
+        </a>
+
+
+        <!-- PILOT BULUNAMADI -->
+
+        <div
+            id="pilotNotFound"
+            class="alert alert-warning d-none">
+
+            Aradığınız pilot bulunamadı.
+
+        </div>
+
+
+        <!-- PILOT DETAYI -->
+
+        <div id="pilotDetail">
+
+            <p class="text-danger fw-bold mb-2">
+                APEX GRID / DRIVER PROFILE
+            </p>
+
+
+            <div class="row g-4">
+
+                <!-- SOL FOTOGRAF -->
+
+                <div class="col-12 col-lg-5">
+
+                    <section class="card pilot-detail-card h-100">
+
+                        <div class="card-body">
+
+                            <div class="pilot-photo-box">
+
+                                <span
+                                    id="pilotPhotoPlaceholder"
+                                    class="pilot-photo-placeholder">
+                                </span>
+
+                                <img
+                                    id="pilotPhoto"
+                                    class="d-none"
+                                    alt="Pilot fotoğrafı"
+                                >
+
+                            </div>
+
+
+                            <a
+                                id="pilotPhotoSource"
+                                href="#"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="small text-secondary
+                                       d-none d-inline-block mt-3">
+
+                                Fotoğraf kaynağı ve lisansı ↗
+
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- SAG BILGILER -->
+
+                <div class="col-12 col-lg-7">
+
+                    <section class="card pilot-detail-card h-100">
+
+                        <div class="card-body p-4">
+
+                            <p class="text-danger fw-bold">
+                                FORMULA 1 / 2026
+                            </p>
+
+                            <h1
+                                id="pilotName"
+                                class="display-5 fw-bold">
+                            </h1>
+
+
+                            <div
+                                id="pilotNumber"
+                                class="pilot-number mt-3">
+                            </div>
+
+                            <hr>
+
+
+                            <div class="row row-cards">
+
+                                <div class="col-12 col-sm-6">
+
+                                    <div class="card pilot-stat">
+
+                                        <div class="card-body">
+
+                                            <div class="text-secondary mb-2">
+                                                Takım
+                                            </div>
+
+                                            <div
+                                                id="pilotTeam"
+                                                class="pilot-stat-value">
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="col-12 col-sm-6">
+
+                                    <div class="card pilot-stat">
+
+                                        <div class="card-body">
+
+                                            <div class="text-secondary mb-2">
+                                                Ülke
+                                            </div>
+
+                                            <div
+                                                id="pilotCountry"
+                                                class="pilot-stat-value">
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <h2 class="h3 mt-5">
+                                Pilot Hakkında
+                            </h2>
+
+                            <p
+                                id="pilotBiography"
+                                class="text-secondary mt-3">
+                            </p>
+
+
+                            <a
+                                id="pilotBioSource"
+                                href="#"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-outline-danger
+                                       d-none mt-3">
+
+                                Biyografi Kaynağı ↗
+
+                            </a>
+
+
+                            <div class="alert alert-info mt-4 mb-0">
+
+                                Sezon puanları ve yarış
+                                istatistikleri, hazırlayacağımız
+                                Şampiyona İstatistikleri
+                                bölümüne bağlanacaktır.
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ORTAK FOOTER -->
+
+    <footer class="footer border-top py-4">
+
+        <div class="container-xl">
+
+            <p class="text-secondary">
+                © 2026 APEX GRID
+            </p>
+
+        </div>
+
+    </footer>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/js/tabler.min.js"></script>
+
+<script src="../assets/js/drivers-data.js"></script>
+
+<script src="../assets/js/driver-media.js"></script>
+
+<script src="../assets/js/local-driver-photos.js"></script>
+
+<script src="../assets/js/site-layout.js"></script>
+
+<script>
+
+    // =====================================
+    // ADRESTEN PILOTU BUL
+    // =====================================
+
+    const params = new URLSearchParams(
+        window.location.search
+    );
+
+    const requestedName = params.get("name");
+
+    const teams = window.apexGetTeams();
+
+    let selectedDriver = null;
+    let selectedTeam = null;
+
+
+    teams.forEach(function (team) {
+
+        team.drivers.forEach(function (driver) {
+
+            if (driver[0] === requestedName) {
+
+                selectedDriver = driver;
+
+                selectedTeam = team;
+
+            }
+
+        });
+
+    });
+
+
+    if (!selectedDriver) {
+
+        document.getElementById("pilotDetail")
+            .classList.add("d-none");
+
+        document.getElementById("pilotNotFound")
+            .classList.remove("d-none");
+
+    } else {
+
+        const name = selectedDriver[0];
+
+        const country = selectedDriver[1];
+
+        const number = selectedDriver[2] || "—";
+
+
+        // =====================================
+        // TAKIM RENGI
+        // =====================================
+
+        document.documentElement.style.setProperty(
+            "--pilot-color",
+            selectedTeam.color || "#e10600"
+        );
+
+
+        // =====================================
+        // PILOT BILGILERI
+        // =====================================
+
+        document.title = name + " | APEX GRID";
+
+        document.getElementById("pilotName")
+            .textContent = name;
+
+        document.getElementById("pilotNumber")
+            .textContent = number === "—"
+                ? "—"
+                : "#" + number;
+
+        document.getElementById("pilotTeam")
+            .textContent = selectedTeam.name;
+
+        document.getElementById("pilotCountry")
+            .textContent = country;
+
+
+        // =====================================
+        // BAS HARFLER
+        // =====================================
+
+        const placeholder =
+            document.getElementById(
+                "pilotPhotoPlaceholder"
+            );
+
+        placeholder.textContent = name
+            .split(" ")
+            .slice(0, 2)
+            .map(word => word.charAt(0))
+            .join("");
+
+
+        // =====================================
+        // PILOT FOTOGRAFI
+        // =====================================
+
+        window.apexDriverMedia
+            .getPhoto(name)
+            .then(function (photo) {
+
+                if (!photo || !photo.src) {
+                    return;
+                }
+
+                const image =
+                    document.getElementById("pilotPhoto");
+
+                image.onload = function () {
+
+                    image.classList.remove("d-none");
+
+                    placeholder.classList.add("d-none");
+
+                };
+
+                image.alt = name + " fotoğrafı";
+
+                image.src = photo.src;
+
+
+                const sourceLink =
+                    document.getElementById(
+                        "pilotPhotoSource"
+                    );
+
+                sourceLink.href =
+                    photo.filePage || photo.article;
+
+                sourceLink.classList.remove("d-none");
+
+            });
+
+
+        // =====================================
+        // PILOT BIYOGRAFISI
+        // =====================================
+
+        const biography =
+            document.getElementById(
+                "pilotBiography"
+            );
+
+        biography.textContent =
+            name + ", APEX GRID'in 2026 pilot " +
+            "listesinde " + selectedTeam.name +
+            " takımında yer alan, " +
+            country + " bilgisiyle kayıtlı " +
+            "bir Formula 1 pilotudur.";
+
+
+        // TURKCE VIKIPEDI OZETI
+
+        window.apexDriverMedia
+            .getBiography(name)
+            .then(function (bio) {
+
+                if (!bio || !bio.text) {
+                    return;
+                }
+
+                biography.textContent = bio.text;
+
+                const sourceLink =
+                    document.getElementById(
+                        "pilotBioSource"
+                    );
+
+                sourceLink.href = bio.url;
+
+                sourceLink.classList.remove("d-none");
+
+            });
+
+    }
+
+</script>
+
+</body>
+</html>

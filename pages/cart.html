@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sepetim | APEX GRID</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/css/tabler.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/style.css"
+    >
+
+    <style>
+        .cart-card {
+            border-top: 3px solid #e10600;
+        }
+
+        .cart-total {
+            font-size: 30px;
+            font-weight: 800;
+            color: #ff4545;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ORTAK MENÜ BURAYA UYGULANACAK -->
+
+    <header class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+        <div class="container-xl">
+
+            <a class="navbar-brand" href="../index.html">
+                APEX GRID
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="container-xl py-5">
+
+        <p class="text-danger fw-bold mb-2">
+            APEX COLLECTION
+        </p>
+
+        <h1 class="display-5 fw-bold mb-3">
+            Sepetim
+        </h1>
+
+        <p class="text-secondary mb-5">
+            Seçtiğiniz ürünleri, bedenleri ve
+            adetleri buradan kontrol edebilirsiniz.
+        </p>
+
+
+        <!-- BOS SEPET -->
+
+        <div
+            id="emptyCart"
+            class="alert alert-info d-none">
+
+            Sepetiniz henüz boş.
+
+            <a href="products.html" class="alert-link">
+                Ürünleri inceleyin.
+            </a>
+
+        </div>
+
+
+        <!-- SEPET TABLOSU -->
+
+        <section id="cartTable" class="card cart-card">
+
+            <div class="card-header">
+
+                <h2 class="card-title">
+                    Sepetimdeki Ürünler
+                </h2>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-vcenter card-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Ürün</th>
+                            <th>Birim Fiyat</th>
+                            <th>Adet</th>
+                            <th>Ara Toplam</th>
+                            <th>İşlem</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="cartRows"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- TOPLAM -->
+
+        <section class="card mt-4">
+
+            <div class="card-body">
+
+                <p class="text-secondary mb-2">
+                    Sepetteki ürün adedi:
+                    <strong id="cartCount">0</strong>
+                </p>
+
+                <p class="text-secondary mb-2">
+                    Toplam Tutar
+                </p>
+
+                <div id="cartTotal" class="cart-total">
+                    0 TL
+                </div>
+
+                <div class="alert alert-info mt-4 mb-0">
+                    Bu sepet eğitim amaçlıdır.
+                    Gerçek satış veya ödeme yapılmamaktadır.
+                </div>
+
+                <a
+                    href="products.html"
+                    class="btn btn-outline-light mt-4">
+
+                    ← Alışverişe Devam Et
+
+                </a>
+
+                <a
+                    href="checkout.html"
+                    id="checkoutButton"
+                    class="btn btn-danger mt-4 ms-2">
+
+                    Sipariş Oluştur →
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ORTAK FOOTER BURAYA UYGULANACAK -->
+
+    <footer class="footer border-top py-4">
+
+        <div class="container-xl">
+
+            <p class="text-secondary mb-0">
+                © 2026 APEX GRID
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/js/tabler.min.js"></script>
+
+    <script src="../assets/js/catalog.js"></script>
+
+    <script src="../assets/js/cart.js"></script>
+
+    <script src="../assets/js/site-layout.js"></script>
+
+</body>
+</html>

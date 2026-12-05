@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Kurumsal İçerik Yönetimi | APEX GRID Admin</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/css/tabler.min.css"
+    >
+
+    <style>
+
+        body {
+            background: #151515;
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .admin-sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            padding: 24px 15px;
+            background: #252525;
+            border-right: 1px solid #383838;
+        }
+
+        .admin-brand {
+            display: block;
+            margin-bottom: 30px;
+            color: #e10600;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .admin-sidebar .nav-link {
+            display: block;
+            padding: 13px 0;
+            color: #cccccc;
+        }
+
+        .admin-sidebar .nav-link:hover,
+        .admin-sidebar .nav-link.active {
+            color: #ff4545;
+        }
+
+        .admin-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .admin-topbar {
+            padding: 18px 24px;
+            background: #252525;
+            border-bottom: 1px solid #383838;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .admin-content {
+            padding: 30px 24px;
+        }
+
+        .corporate-card {
+            border-top: 3px solid #e10600;
+        }
+
+        .corporate-card textarea {
+            min-height: 100px;
+        }
+
+        @media (max-width: 768px) {
+
+            .admin-layout {
+                flex-direction: column;
+            }
+
+            .admin-sidebar {
+                width: 100%;
+            }
+
+            .admin-sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px 20px;
+            }
+
+            .admin-content {
+                padding: 20px 15px;
+            }
+
+        }
+
+    </style>
+<!-- DEMO ADMIN OTURUM KONTROLÜ -->
+<script src="../assets/js/admin-session.js"></script>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SOL YÖNETİM MENÜSÜ -->
+
+    <aside class="admin-sidebar">
+
+        <a class="admin-brand" href="index.html">
+            APEX GRID
+        </a>
+
+        <nav aria-label="Yönetim menüsü">
+
+            <a class="nav-link" href="index.html">
+                Dashboard
+            </a>
+
+            <a class="nav-link" href="products.html">
+                Ürün Yönetimi
+            </a>
+
+            <a class="nav-link" href="announcements.html">
+                Duyuru Yönetimi
+            </a>
+
+            <a class="nav-link" href="messages.html">
+                Gelen Mesajlar
+            </a>
+
+            <a class="nav-link" href="drivers.html">
+                Pilot Yönetimi
+            </a>
+
+            <a class="nav-link" href="calendar.html">
+                Yarış Takvimi Yönetimi
+            </a>
+
+            <a class="nav-link active"
+               href="corporate.html"
+               aria-current="page">
+                Kurumsal İçerikler
+            </a>
+
+            <hr>
+
+            <a class="nav-link" href="../index.html">
+                ← Kullanıcı Sitesine Dön
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- SAĞ İÇERİK ALANI -->
+
+    <div class="admin-main">
+
+        <header class="admin-topbar">
+
+            <strong>
+                APEX GRID Yönetim Paneli
+            </strong>
+
+            <span class="badge bg-red-lt">
+                DEMO ADMIN
+            </span>
+
+        </header>
+
+
+        <main class="admin-content">
+
+            <p class="text-danger fw-bold">
+                APEX GRID / İÇERİK YÖNETİMİ
+            </p>
+
+            <h1 class="mb-3">
+                Kurumsal İçerik Yönetimi
+            </h1>
+
+            <p class="text-secondary mb-4">
+                Hakkımızda, Misyon-Vizyon ve
+                Birimlerimiz sayfalarındaki metinleri
+                buradan düzenleyebilirsiniz.
+            </p>
+
+
+            <!-- BİLGİ KUTUSU -->
+
+            <div class="alert alert-info">
+
+                Değişiklikler kaydedildikten sonra
+                kullanıcı sayfalarına yansır.
+
+                Bu eğitim amaçlı bir içerik yönetimi
+                ekranıdır.
+
+            </div>
+
+
+            <!-- KURUMSAL İÇERİK FORMU -->
+
+            <form id="corporateForm">
+
+                <div id="corporateEditors">
+
+                    <div class="card">
+
+                        <div class="card-body">
+
+                            İçerikler yükleniyor...
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- KAYDET BUTONU -->
+
+                <div class="card mt-4">
+
+                    <div class="card-body">
+
+                        <button
+                            type="submit"
+                            class="btn btn-danger">
+
+                            Tüm Değişiklikleri Kaydet
+
+                        </button>
+
+                        <div
+                            id="saveResult"
+                            class="mt-3"
+                            role="status"
+                            aria-live="polite">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- TABLER -->
+
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/js/tabler.min.js"></script>
+
+
+<!-- KURUMSAL VERİ YÖNETİMİ -->
+
+<script src="../assets/js/corporate-content.js"></script>
+
+
+<!-- ADMIN İŞLEMLERİ -->
+
+<script>
+
+    const corporateForm =
+        document.getElementById("corporateForm");
+
+    const corporateEditors =
+        document.getElementById("corporateEditors");
+
+    const saveResult =
+        document.getElementById("saveResult");
+
+
+    const sections = [
+
+        {
+            page: "about.html",
+            title: "Hakkımızda"
+        },
+
+        {
+            page: "mission-vision.html",
+            title: "Misyon ve Vizyon"
+        },
+
+        {
+            page: "units.html",
+            title: "Birimlerimiz"
+        }
+
+    ];
+
+
+    // HTML ELEMANI OLUŞTUR
+
+    function createElement(tag, className, text) {
+
+        const element = document.createElement(tag);
+
+        if (className) {
+            element.className = className;
+        }
+
+        if (text !== undefined) {
+            element.textContent = text;
+        }
+
+        return element;
+
+    }
+
+
+    // KULLANICI SAYFALARININ MEVCUT METİNLERİNİ OKU
+
+    async function loadOriginalPages() {
+
+        const documents = {};
+
+        for (const section of sections) {
+
+            const response = await fetch(
+                "../pages/" + section.page,
+                { cache: "no-store" }
+            );
+
+            if (!response.ok) {
+
+                throw new Error(
+                    section.page + " dosyası okunamadı."
+                );
+
+            }
+
+            const html = await response.text();
+
+            documents[section.page] =
+                new DOMParser().parseFromString(
+                    html,
+                    "text/html"
+                );
+
+        }
+
+        return documents;
+
+    }
+
+
+    // DÜZENLEME ALANLARINI HAZIRLA
+
+    async function renderEditors() {
+
+        try {
+
+            const documents = await loadOriginalPages();
+
+            const saved = window.apexCorporate.read();
+
+            corporateEditors.replaceChildren();
+
+
+            sections.forEach(function (section) {
+
+                const card = createElement(
+                    "section",
+                    "card corporate-card mb-4"
+                );
+
+                const header = createElement(
+                    "div",
+                    "card-header"
+                );
+
+                const title = createElement(
+                    "h2",
+                    "card-title",
+                    section.title
+                );
+
+                header.appendChild(title);
+
+                const body = createElement(
+                    "div",
+                    "card-body"
+                );
+
+
+                const sectionFields =
+                    window.apexCorporate.fields.filter(
+                        field => field.page === section.page
+                    );
+
+
+                sectionFields.forEach(function (field) {
+
+                    const group = createElement(
+                        "div",
+                        "mb-4"
+                    );
+
+                    const label = createElement(
+                        "label",
+                        "form-label",
+                        field.label
+                    );
+
+                    label.htmlFor = field.key;
+
+                    const nodes =
+                        documents[section.page]
+                            .querySelectorAll(field.selector);
+
+                    const originalElement =
+                        nodes[field.index];
+
+                    const originalText = originalElement
+                        ? originalElement.textContent
+                            .replace(/\s+/g, " ")
+                            .trim()
+                        : "";
+
+
+                    const hasSaved =
+                        Object.prototype.hasOwnProperty.call(
+                            saved,
+                            field.key
+                        );
+
+                    const value = hasSaved
+                        ? saved[field.key]
+                        : originalText;
+
+
+                    const input = createElement(
+                        "textarea",
+                        "form-control"
+                    );
+
+                    input.id = field.key;
+
+                    input.dataset.key = field.key;
+
+                    input.rows = 3;
+
+                    input.maxLength = 1500;
+
+                    input.required = true;
+
+                    input.value = value;
+
+
+                    group.appendChild(label);
+
+                    group.appendChild(input);
+
+                    body.appendChild(group);
+
+                });
+
+
+                card.appendChild(header);
+
+                card.appendChild(body);
+
+                corporateEditors.appendChild(card);
+
+            });
+
+
+        } catch (error) {
+
+            console.error(error);
+
+            corporateEditors.replaceChildren();
+
+            const warning = createElement(
+                "div",
+                "alert alert-danger",
+                "Kurumsal sayfalar okunamadı. " +
+                "Live Server'ın açık olduğunu ve " +
+                "about.html, mission-vision.html, " +
+                "units.html dosyalarının mevcut " +
+                "olduğunu kontrol edin."
+            );
+
+            corporateEditors.appendChild(warning);
+
+        }
+
+    }
+
+
+    // KAYDET
+
+    corporateForm.addEventListener(
+        "submit",
+        function (event) {
+
+            event.preventDefault();
+
+            const updated = {
+                ...window.apexCorporate.read()
+            };
+
+            const inputs =
+                corporateForm.querySelectorAll(
+                    "textarea[data-key]"
+                );
+
+            if (inputs.length !==
+                window.apexCorporate.fields.length) {
+
+                saveResult.className =
+                    "alert alert-danger mt-3";
+
+                saveResult.textContent =
+                    "Tüm içerikler yüklenmedi. " +
+                    "Kaydetme işlemi iptal edildi.";
+
+                return;
+
+            }
+
+
+            inputs.forEach(function (input) {
+
+                updated[input.dataset.key] =
+                    input.value.trim();
+
+            });
+
+
+            try {
+
+                window.apexCorporate.save(updated);
+
+                saveResult.className =
+                    "alert alert-success mt-3";
+
+                saveResult.textContent =
+                    "Kurumsal içerikler başarıyla kaydedildi.";
+
+            } catch (error) {
+
+                console.error(error);
+
+                saveResult.className =
+                    "alert alert-danger mt-3";
+
+                saveResult.textContent =
+                    "İçerikler kaydedilemedi.";
+
+            }
+
+        }
+    );
+
+
+    // SAYFA AÇILINCA
+
+    renderEditors();
+
+</script>
+<script src="../assets/js/admin-menu.js"></script>
+</body>
+</html>

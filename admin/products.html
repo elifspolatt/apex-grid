@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ürün Yönetimi | APEX GRID</title>
+
+    <!-- TABLER CSS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/css/tabler.min.css">
+
+    <style>
+        .admin-logo {
+            color: #e10600;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .admin-card {
+            border-top: 3px solid #e10600;
+        }
+
+        .btn-danger {
+            background-color: #e10600;
+            border-color: #e10600;
+        }
+    </style>
+    <!-- DEMO ADMIN OTURUM KONTROLÜ -->
+<script src="../assets/js/admin-session.js"></script>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- SOL MENU -->
+    <aside class="navbar navbar-vertical navbar-expand-lg"
+           data-bs-theme="dark">
+
+        <div class="container-fluid">
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#adminMenu"
+                    aria-controls="adminMenu"
+                    aria-expanded="false"
+                    aria-label="Yönetim menüsünü aç">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <h1 class="navbar-brand">
+                <a href="index.html" class="admin-logo">
+                    APEX GRID
+                </a>
+            </h1>
+
+            <nav class="collapse navbar-collapse"
+                 id="adminMenu"
+                 aria-label="Yönetim menüsü">
+
+                <ul class="navbar-nav pt-lg-3">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="products.html">
+                            Ürün Yönetimi
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="announcements.html">
+                            Duyuru Yönetimi
+                        </a>
+                        <a class="nav-link" href="messages.html">
+                            Gelen Mesajlar
+                        </a>
+                    </li>
+
+                    <li class="nav-item mt-4">
+                        <a class="nav-link" href="../index.html">
+                            ← Kullanıcı Sitesine Dön
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+    </aside>
+
+    <!-- ANA PANEL -->
+    <div class="page-wrapper">
+
+        <header class="navbar navbar-expand-md d-print-none">
+            <div class="container-xl">
+
+                <span class="fw-bold">
+                    APEX GRID Yönetim Paneli
+                </span>
+
+                <span class="badge bg-red-lt ms-auto">
+                    DEMO ADMIN
+                </span>
+
+            </div>
+        </header>
+
+        <!-- BASLIK -->
+        <div class="page-header">
+
+            <div class="container-xl">
+
+                <p class="text-danger fw-bold mb-2">
+                    APEX GRID / YÖNETİM
+                </p>
+
+                <h1 class="page-title">
+                    Ürün Yönetimi
+                </h1>
+
+                <p class="text-secondary mt-3">
+                    Katalog ürünlerini ekleyin, düzenleyin ve silin.
+                </p>
+
+            </div>
+
+        </div>
+
+        <main class="page-body">
+
+            <div class="container-xl">
+
+                <div class="row row-cards">
+
+                    <!-- URUN FORMU -->
+                    <div class="col-12 col-lg-5">
+
+                        <section class="card admin-card">
+
+                            <div class="card-header">
+                                <h2 class="card-title">
+                                    Ürün Bilgileri
+                                </h2>
+                            </div>
+
+                            <div class="card-body">
+
+                                <form id="productForm">
+
+                                    <input type="hidden" id="editProductId">
+
+                                    <!-- URUN ADI -->
+                                    <div class="mb-3">
+
+                                        <label for="productName"
+                                               class="form-label">
+                                            Ürün Adı
+                                        </label>
+
+                                        <input type="text"
+                                               id="productName"
+                                               class="form-control"
+                                               placeholder="Örneğin: APEX Racing T-Shirt"
+                                               required>
+                                    </div>
+
+                                    <!-- KATEGORI -->
+                                    <div class="mb-3">
+
+                                        <label for="productCategory"
+                                               class="form-label">
+                                            Ürün Kategorisi
+                                        </label>
+
+                                        <select id="productCategory"
+                                                class="form-select"
+                                                required>
+
+                                            <option value="Tişört">
+                                                Tişört
+                                            </option>
+
+                                            <option value="Sweatshirt">
+                                                Sweatshirt
+                                            </option>
+
+                                            <option value="Aksesuar">
+                                                Aksesuar
+                                            </option>
+
+                                        </select>
+                                    </div>
+
+                                    <!-- FIYAT -->
+                                    <div class="mb-3">
+
+                                        <label for="productPrice"
+                                               class="form-label">
+                                            Fiyat (TL)
+                                        </label>
+
+                                        <input type="number"
+                                               id="productPrice"
+                                               class="form-control"
+                                               min="0"
+                                               step="1"
+                                               placeholder="649"
+                                               required>
+                                    </div>
+
+                                    <!-- ACIKLAMA -->
+                                    <div class="mb-3">
+
+                                        <label for="productDescription"
+                                               class="form-label">
+                                            Ürün Açıklaması
+                                        </label>
+
+                                        <textarea id="productDescription"
+                                                  class="form-control"
+                                                  rows="4"
+                                                  required></textarea>
+                                    </div>
+
+                                    <!-- OZELLIKLER -->
+                                    <div class="mb-3">
+
+                                        <label for="productFeatures"
+                                               class="form-label">
+                                            Ürün Özellikleri
+                                        </label>
+
+                                        <textarea id="productFeatures"
+                                                  class="form-control"
+                                                  rows="4"
+                                                  placeholder="Her özelliği ayrı satıra yazın"
+                                                  required></textarea>
+
+                                        <small class="text-secondary">
+                                            Örnek: Renk, beden, kumaş bilgileri.
+                                        </small>
+                                    </div>
+
+                                    <!-- GORSEL -->
+                                    <div class="mb-4">
+
+                                        <label for="productImage"
+                                               class="form-label">
+                                            Ürün Görseli
+                                        </label>
+
+                                        <input type="file"
+                                               id="productImage"
+                                               class="form-control"
+                                               accept="image/*">
+
+                                        <small id="imageHelp"
+                                               class="text-secondary">
+                                            Demo sürümünde yalnızca dosya adı kaydedilir.
+                                        </small>
+                                    </div>
+
+                                    <!-- BUTONLAR -->
+                                    <button type="submit"
+                                            id="saveProductButton"
+                                            class="btn btn-danger w-100">
+                                        Ürünü Kaydet
+                                    </button>
+
+                                    <button type="button"
+                                            id="cancelEditButton"
+                                            class="btn btn-outline-secondary w-100 mt-2 d-none">
+                                        Düzenlemeyi İptal Et
+                                    </button>
+
+                                </form>
+
+                                <div id="productMessage"
+                                     class="alert alert-success mt-3 d-none"
+                                     role="status">
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                    <!-- URUN LISTESI -->
+                    <div class="col-12 col-lg-7">
+
+                        <section class="card admin-card">
+
+                            <div class="card-header">
+
+                                <h2 class="card-title">
+                                    Kayıtlı Ürünler
+                                </h2>
+
+                                <span id="productCount"
+                                      class="badge bg-red-lt ms-auto">
+                                    0 Ürün
+                                </span>
+
+                            </div>
+
+                            <div class="table-responsive">
+
+                                <table class="table table-vcenter card-table">
+
+                                    <thead>
+                                        <tr>
+                                            <th>Ürün</th>
+                                            <th>Fiyat</th>
+                                            <th>İşlemler</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="productTable"></tbody>
+
+                                </table>
+
+                            </div>
+
+                            <div class="card-footer text-secondary small">
+                                Demo kayıtları bu tarayıcıda saklanır.
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <footer class="footer footer-transparent d-print-none">
+
+            <div class="container-xl">
+                <p class="text-secondary mb-0">
+                    © 2026 APEX GRID | Eğitim Amaçlı Yönetim Paneli
+                </p>
+            </div>
+
+        </footer>
+
+    </div>
+
+</div>
+
+<!-- TABLER JS -->
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/js/tabler.min.js"></script>
+
+<script>
+
+    // BASLANGIC URUNLERI
+
+    const defaultProducts = [
+
+        {
+            id: "tshirt",
+            name: "APEX Racing T-Shirt",
+            category: "Tişört",
+            price: 649,
+            description: "Yarış kültüründen ilham alan sportif tişört.",
+            features: [
+                "Kumaş: Pamuk karışımı",
+                "Renk: Siyah / Kırmızı",
+                "Bedenler: S, M, L, XL"
+            ],
+            imageName: ""
+        },
+
+        {
+            id: "hoodie",
+            name: "APEX Motorsport Hoodie",
+            category: "Sweatshirt",
+            price: 1299,
+            description: "Motor sporlarından ilham alan sweatshirt.",
+            features: [
+                "Kumaş: Pamuk ve polyester",
+                "Renk: Siyah",
+                "Bedenler: S, M, L, XL"
+            ],
+            imageName: ""
+        },
+
+        {
+            id: "cap",
+            name: "APEX Racing Cap",
+            category: "Aksesuar",
+            price: 399,
+            description: "Sportif yarış temalı şapka.",
+            features: [
+                "Malzeme: Pamuklu kumaş",
+                "Renk: Siyah / Kırmızı",
+                "Beden: Ayarlanabilir"
+            ],
+            imageName: ""
+        }
+
+    ];
+
+    const storageKey = "apexProducts";
+
+    const form = document.getElementById("productForm");
+    const productTable = document.getElementById("productTable");
+    const productCount = document.getElementById("productCount");
+    const productMessage = document.getElementById("productMessage");
+
+    const editProductId = document.getElementById("editProductId");
+
+    const saveButton = document.getElementById("saveProductButton");
+    const cancelButton = document.getElementById("cancelEditButton");
+
+    // KAYITLI URUNLERI OKU
+
+    let products = [];
+
+    try {
+
+        const savedData = localStorage.getItem(storageKey);
+
+        if (savedData === null) {
+
+            products = defaultProducts;
+
+            localStorage.setItem(
+                storageKey,
+                JSON.stringify(products)
+            );
+
+        } else {
+
+            const parsed = JSON.parse(savedData);
+
+            products = Array.isArray(parsed)
+                ? parsed
+                : defaultProducts;
+
+        }
+
+    } catch (error) {
+
+        products = defaultProducts;
+
+    }
+
+
+    // KAYDETME FONKSIYONU
+
+    function saveProducts() {
+
+        localStorage.setItem(
+            storageKey,
+            JSON.stringify(products)
+        );
+
+    }
+
+
+    // FORMU TEMIZLE
+
+    function resetProductForm() {
+
+        form.reset();
+
+        editProductId.value = "";
+
+        saveButton.textContent = "Ürünü Kaydet";
+
+        cancelButton.classList.add("d-none");
+
+        document.getElementById("imageHelp").textContent =
+            "Demo sürümünde yalnızca dosya adı kaydedilir.";
+
+    }
+
+
+    // TABLOYU OLUSTUR
+
+    function renderProducts() {
+
+        productTable.replaceChildren();
+
+        productCount.textContent =
+            products.length + " Ürün";
+
+
+        products.forEach(function(product) {
+
+            const row = document.createElement("tr");
+
+            const nameCell = document.createElement("td");
+
+            const name = document.createElement("div");
+            name.className = "fw-bold";
+            name.textContent = product.name;
+
+            const category = document.createElement("div");
+            category.className = "text-secondary small";
+            category.textContent = product.category;
+
+            nameCell.appendChild(name);
+            nameCell.appendChild(category);
+
+
+            const priceCell = document.createElement("td");
+
+            priceCell.textContent =
+                Number(product.price).toLocaleString("tr-TR") + " TL";
+
+
+            const actionCell = document.createElement("td");
+
+            const buttonGroup = document.createElement("div");
+            buttonGroup.className = "d-flex gap-2 flex-wrap";
+
+
+            // DUZENLE BUTONU
+
+            const editButton = document.createElement("button");
+
+            editButton.type = "button";
+            editButton.className = "btn btn-sm btn-outline-primary";
+            editButton.textContent = "Düzenle";
+
+            editButton.addEventListener("click", function() {
+
+                editProductId.value = product.id;
+
+                document.getElementById("productName").value =
+                    product.name;
+
+                document.getElementById("productCategory").value =
+                    product.category;
+
+                document.getElementById("productPrice").value =
+                    product.price;
+
+                document.getElementById("productDescription").value =
+                    product.description;
+
+                document.getElementById("productFeatures").value =
+                    product.features.join("\n");
+
+                document.getElementById("imageHelp").textContent =
+                    product.imageName
+                        ? "Mevcut dosya: " + product.imageName
+                        : "Henüz görsel seçilmedi.";
+
+                saveButton.textContent = "Değişiklikleri Kaydet";
+
+                cancelButton.classList.remove("d-none");
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+            });
+
+
+            // SIL BUTONU
+
+            const deleteButton = document.createElement("button");
+
+            deleteButton.type = "button";
+            deleteButton.className = "btn btn-sm btn-outline-danger";
+            deleteButton.textContent = "Sil";
+
+            deleteButton.addEventListener("click", function() {
+
+                if (!confirm("Bu ürünü silmek istiyor musunuz?")) {
+                    return;
+                }
+
+                products = products.filter(function(item) {
+                    return item.id !== product.id;
+                });
+
+                saveProducts();
+
+                resetProductForm();
+
+                renderProducts();
+
+            });
+
+
+            buttonGroup.appendChild(editButton);
+            buttonGroup.appendChild(deleteButton);
+
+            actionCell.appendChild(buttonGroup);
+
+            row.appendChild(nameCell);
+            row.appendChild(priceCell);
+            row.appendChild(actionCell);
+
+            productTable.appendChild(row);
+
+        });
+
+    }
+
+
+    // FORM KAYDETME
+
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const editingId = editProductId.value;
+
+        const selectedImage =
+            document.getElementById("productImage").files[0];
+
+        const existingProduct = products.find(function(product) {
+            return product.id === editingId;
+        });
+
+        const productData = {
+
+            id: editingId ||
+                Date.now().toString(),
+
+            name: document.getElementById("productName")
+                .value.trim(),
+
+            category: document.getElementById("productCategory")
+                .value,
+
+            price: Number(
+                document.getElementById("productPrice").value
+            ),
+
+            description: document.getElementById("productDescription")
+                .value.trim(),
+
+            features: document.getElementById("productFeatures")
+                .value.split("\n")
+                .map(function(item) {
+                    return item.trim();
+                })
+                .filter(Boolean),
+
+            imageName: selectedImage
+                ? selectedImage.name
+                : (existingProduct ? existingProduct.imageName : "")
+
+        };
+
+
+        if (editingId) {
+
+            products = products.map(function(product) {
+
+                return product.id === editingId
+                    ? productData
+                    : product;
+
+            });
+
+            productMessage.textContent =
+                "Ürün bilgileri güncellendi.";
+
+        } else {
+
+            products.push(productData);
+
+            productMessage.textContent =
+                "Yeni ürün eklendi.";
+
+        }
+
+
+        saveProducts();
+
+        resetProductForm();
+
+        renderProducts();
+
+        productMessage.classList.remove("d-none");
+
+    });
+
+
+    // DUZENLEMEYI IPTAL ET
+
+    cancelButton.addEventListener("click", function() {
+
+        resetProductForm();
+
+    });
+
+
+    renderProducts();
+
+</script>
+<script src="../assets/js/admin-menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ürünlerimiz | APEX GRID</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/css/tabler.min.css">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        .catalog-card {
+            border-top: 3px solid #e10600;
+            height: 100%;
+        }
+
+        .catalog-visual {
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-size: 26px;
+            font-weight: 800;
+            text-align: center;
+            color: white;
+        }
+
+        .catalog-price {
+            color: #ff4545;
+            font-size: 24px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-xl">
+
+            <a class="navbar-brand text-white" href="../index.html">
+                APEX GRID
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainMenu"
+                    aria-controls="mainMenu"
+                    aria-expanded="false"
+                    aria-label="Menüyü aç">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <nav class="collapse navbar-collapse"
+                 id="mainMenu"
+                 aria-label="Ana menü">
+
+                <div class="navbar-nav ms-auto">
+
+                    <a class="nav-link" href="../index.html">
+                        Ana Sayfa
+                    </a>
+
+                    <a class="nav-link" href="drivers.html">
+                        Pilotlar
+                    </a>
+
+                    <a class="nav-link" href="calendar.html">
+                        Yarış Takvimi
+                    </a>
+
+                    <a class="nav-link" href="statistics.html">
+                        İstatistikler
+                    </a>
+
+                    <a class="nav-link active" href="products.html">
+                        Ürünlerimiz
+                    </a>
+
+                    <a class="nav-link" href="announcements.html">
+                        Duyurular
+                    </a>
+
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+    <main class="container-xl py-5">
+
+        <p class="text-danger fw-bold">
+            APEX COLLECTION
+        </p>
+
+        <h1 class="display-5 fw-bold mb-3">
+            Ürünlerimiz
+        </h1>
+
+        <p class="text-secondary mb-5">
+            Motor sporları kültüründen ilham alan
+            özgün APEX GRID ürün koleksiyonunu keşfedin.
+        </p>
+
+        <!-- KATEGORI FILTRESI -->
+
+        <div class="row mb-4">
+
+            <div class="col-12 col-md-4">
+
+                <label for="categoryFilter" class="form-label">
+                    Ürün Kategorisi
+                </label>
+
+                <select id="categoryFilter" class="form-select">
+
+                    <option value="all">Tüm Ürünler</option>
+                    <option value="Tişört">Tişört</option>
+                    <option value="Sweatshirt">Sweatshirt</option>
+                    <option value="Aksesuar">Aksesuar</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <!-- URUN KARTLARI -->
+
+        <div id="productsGrid" class="row row-cards"></div>
+
+        <div class="alert alert-info mt-5">
+            Bu ürünler eğitim amaçlı bir katalogda
+            sergilenmektedir. Gerçek satış yapılmamaktadır.
+        </div>
+
+    </main>
+
+    <footer class="border-top py-4">
+        <div class="container-xl">
+            <p class="mb-0 text-secondary">
+                © 2026 APEX GRID |
+                Eğitim Amaçlı Web Tasarımı Projesi
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/js/tabler.min.js"></script>
+
+    <script>
+
+        const defaultProducts = [
+            {
+                id: "tshirt",
+                name: "APEX Racing T-Shirt",
+                category: "Tişört",
+                price: 649,
+                description: "Yarış kültüründen ilham alan sportif tişört."
+            },
+            {
+                id: "hoodie",
+                name: "APEX Motorsport Hoodie",
+                category: "Sweatshirt",
+                price: 1299,
+                description: "Motor sporlarından ilham alan sweatshirt."
+            },
+            {
+                id: "cap",
+                name: "APEX Racing Cap",
+                category: "Aksesuar",
+                price: 399,
+                description: "Sportif yarış temalı şapka."
+            }
+        ];
+
+        let products = defaultProducts;
+
+        try {
+            const saved = localStorage.getItem("apexProducts");
+
+            if (saved !== null) {
+                const parsed = JSON.parse(saved);
+
+                if (Array.isArray(parsed)) {
+                    products = parsed;
+                }
+            }
+        } catch (error) {
+            console.error("Ürünler okunamadı:", error);
+        }
+
+        const productsGrid =
+            document.getElementById("productsGrid");
+
+        const categoryFilter =
+            document.getElementById("categoryFilter");
+
+        const params = new URLSearchParams(window.location.search);
+
+        const selectedCategory = params.get("category");
+
+        if (
+            selectedCategory &&
+            [...categoryFilter.options].some(
+                option => option.value === selectedCategory
+            )
+        ) {
+            categoryFilter.value = selectedCategory;
+        }
+
+        function showProducts() {
+
+            productsGrid.replaceChildren();
+
+            const selected = categoryFilter.value;
+
+            const filteredProducts = products.filter(function(product) {
+                return selected === "all" ||
+                       product.category === selected;
+            });
+
+            if (filteredProducts.length === 0) {
+                const message = document.createElement("p");
+                message.className = "text-secondary";
+                message.textContent = "Bu kategoride ürün bulunamadı.";
+                productsGrid.appendChild(message);
+                return;
+            }
+
+            filteredProducts.forEach(function(product) {
+
+                const column = document.createElement("div");
+                column.className = "col-12 col-md-6 col-lg-4";
+
+                const card = document.createElement("article");
+                card.className = "card catalog-card";
+
+                const visual = document.createElement("div");
+
+                visual.className = "catalog-visual";
+
+                if (product.category === "Tişört") {
+                    visual.classList.add("tshirt");
+                } else if (product.category === "Aksesuar") {
+                    visual.classList.add("cap");
+                } else {
+                    visual.classList.add("hoodie");
+                }
+
+                visual.textContent = "APEX / " +
+                    product.category.toLocaleUpperCase("tr-TR");
+
+                const body = document.createElement("div");
+                body.className = "card-body";
+
+                const category = document.createElement("span");
+                category.className = "badge bg-red-lt mb-3";
+                category.textContent = product.category;
+
+                const title = document.createElement("h2");
+                title.className = "h3";
+                title.textContent = product.name;
+
+                const description = document.createElement("p");
+                description.className = "text-secondary";
+                description.textContent = product.description;
+
+                const price = document.createElement("p");
+                price.className = "catalog-price";
+
+                price.textContent =
+                    Number(product.price).toLocaleString("tr-TR") + " TL";
+
+                const link = document.createElement("a");
+                link.className = "btn btn-danger";
+                link.textContent = "Ürünü İncele";
+
+                link.href =
+                    "product-detail.html?id=" +
+                    encodeURIComponent(product.id);
+
+                body.appendChild(category);
+                body.appendChild(title);
+                body.appendChild(description);
+                body.appendChild(price);
+                body.appendChild(link);
+
+                card.appendChild(visual);
+                card.appendChild(body);
+
+                column.appendChild(card);
+
+                productsGrid.appendChild(column);
+
+            });
+
+        }
+
+        categoryFilter.addEventListener("change", showProducts);
+
+        showProducts();
+
+    </script>
+<script src="../assets/js/site-layout.js"></script>
+<script>
+    // APEX GRID - URUN KATALOG GORSELLERI
+
+    window.addEventListener("load", function () {
+
+        const images = {
+            "TİŞÖRT": "tshirt.png",
+            "SWEATSHİRT": "hoodie.png",
+            "AKSESUAR": "cap.png"
+        };
+
+        document.querySelectorAll("div, span").forEach(function (element) {
+
+            // Yalnizca eski urun gorseli yazilarini bul
+            if (element.children.length > 0) {
+                return;
+            }
+
+            const text = element.textContent.trim().toLocaleUpperCase("tr-TR");
+
+            if (!text.startsWith("APEX /")) {
+                return;
+            }
+
+            let imageFile = null;
+
+            for (const [name, file] of Object.entries(images)) {
+
+                if (text.includes(name)) {
+                    imageFile = file;
+                    break;
+                }
+
+            }
+
+            if (!imageFile) {
+                return;
+            }
+
+            const imageArea =
+                element.tagName === "SPAN"
+                    ? element.parentElement
+                    : element;
+
+            // Eski renkli arka plan yerine urun fotografi
+            imageArea.style.setProperty(
+                "background",
+                '#111115 url("../assets/img/products/' +
+                imageFile +
+                '") center / contain no-repeat',
+                "important"
+            );
+
+            // Eski APEX / TISORT yazisini gizle
+            imageArea.style.setProperty(
+                "color",
+                "transparent",
+                "important"
+            );
+
+            imageArea.style.setProperty(
+                "font-size",
+                "0",
+                "important"
+            );
+
+            imageArea.style.setProperty(
+                "min-height",
+                "245px"
+            );
+
+        });
+
+    });
+</script>
+</body>
+</html>

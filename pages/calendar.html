@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Yarış Takvimi | APEX GRID</title>
+
+    <!-- TABLER CSS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/css/tabler.min.css">
+
+    <!-- APEX GRID CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        .race-card {
+            border-top: 3px solid #e10600;
+            height: 100%;
+        }
+
+        .race-card h3 {
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .race-number {
+            color: #ff4545;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .race-track {
+            color: #bbbbbb;
+        }
+
+        .race-card.turkiye {
+            border: 2px solid #e10600;
+            background-color: #251719;
+        }
+
+        .season-button.active {
+            background-color: #e10600;
+            border-color: #e10600;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- HEADER -->
+    <header class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-xl">
+
+            <a class="navbar-brand text-white" href="../index.html">
+                APEX GRID
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainMenu"
+                    aria-controls="mainMenu"
+                    aria-expanded="false"
+                    aria-label="Menüyü aç">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <nav class="collapse navbar-collapse"
+                 id="mainMenu"
+                 aria-label="Ana menü">
+
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="../index.html">
+                        Ana Sayfa
+                    </a>
+
+                    <a class="nav-link" href="drivers.html">
+                        Pilotlar
+                    </a>
+
+                    <a class="nav-link active" href="calendar.html">
+                        Yarış Takvimi
+                    </a>
+
+                    <a class="nav-link" href="announcements.html">
+                        Duyurular
+                    </a>
+                </div>
+
+            </nav>
+
+        </div>
+    </header>
+
+    <div class="page-wrapper">
+
+        <!-- SAYFA BASLIGI -->
+        <div class="page-header">
+            <div class="container-xl">
+
+                <p class="text-danger fw-bold mb-2">
+                    APEX GRID / FORMULA 1
+                </p>
+
+                <h1 class="page-title">
+                    Formula 1 Yarış Takvimi
+                </h1>
+
+                <p class="text-secondary mt-3">
+                    2026 ve 2027 sezonlarının yarışlarını keşfedin.
+                </p>
+
+            </div>
+        </div>
+
+        <!-- ANA ICERIK -->
+        <main class="page-body">
+            <div class="container-xl">
+
+                <!-- SEZON BUTONLARI -->
+                <div class="d-flex gap-3 mb-4">
+
+                    <button
+                        type="button"
+                        id="season2026"
+                        class="btn btn-outline-light season-button active"
+                        aria-pressed="true">
+
+                        2026 Sezonu
+                    </button>
+
+                    <button
+                        type="button"
+                        id="season2027"
+                        class="btn btn-outline-light season-button"
+                        aria-pressed="false">
+
+                        2027 Sezonu
+                    </button>
+
+                </div>
+
+                <!-- SEZON BILGISI -->
+                <div class="card mb-4">
+                    <div class="card-body">
+
+                        <h2 id="seasonTitle" class="h3 mb-2">
+                            2026 Formula 1 Sezonu
+                        </h2>
+
+                        <p id="seasonDescription"
+                           class="text-secondary mb-0">
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- YARIS KARTLARI -->
+                <div id="raceGrid" class="row row-cards"></div>
+
+                <!-- KAYNAK -->
+                <div class="alert alert-info mt-5">
+                    Yarış tarihleri Formula 1'in resmî
+                    takviminden derlenmiştir.
+
+                    <a id="calendarSource"
+                       href="https://www.formula1.com/en/racing/2026"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="alert-link">
+
+                        Resmî takvimi görüntüle
+                    </a>
+
+                    <p class="small mt-3 mb-0">
+                        Pist çizimi kaynakları:
+                        Wikimedia Commons.
+                        Portimão çizimi: Sentoan,
+                        <a
+                            href="https://creativecommons.org/licenses/by/3.0/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="alert-link">
+                            CC BY 3.0
+                        </a>.
+                        Diğer pist çizimleri ilgili kaynaklarının
+                        lisansları kapsamında kullanılmaktadır.
+                    </p>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer border-top py-4">
+            <div class="container-xl">
+                <p class="mb-0 text-secondary">
+                    © 2026 APEX GRID |
+                    Eğitim Amaçlı Web Tasarımı Projesi
+                </p>
+            </div>
+        </footer>
+
+    </div>
+</div>
+
+<!-- TABLER JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/js/tabler.min.js"></script>
+<script src="../assets/js/calendar-data.js"></script>
+<script src="../assets/js/circuit-maps.js"></script>
+
+<script>
+
+    // YARIS VERILERI
+
+    const raceCalendars = window.apexGetCalendars();
+
+    // HTML ELEMENTLERI
+
+    const raceGrid = document.getElementById("raceGrid");
+
+    const seasonTitle = document.getElementById("seasonTitle");
+
+    const seasonDescription =
+        document.getElementById("seasonDescription");
+
+    const season2026 = document.getElementById("season2026");
+
+    const season2027 = document.getElementById("season2027");
+
+    const calendarSource =
+        document.getElementById("calendarSource");
+
+
+    // YARISLARI EKRANA YAZDIR
+
+    function showSeason(year) {
+
+        raceGrid.replaceChildren();
+
+        const races = raceCalendars[year];
+
+        seasonTitle.textContent =
+            year + " Formula 1 Sezonu";
+
+        seasonDescription.textContent =
+            races.length + " Grand Prix listeleniyor.";
+
+        calendarSource.href =
+            "https://www.formula1.com/en/racing/" + year;
+
+
+        // AKTIF BUTONU BELIRLE
+
+        season2026.classList.toggle(
+            "active", year === 2026
+        );
+
+        season2027.classList.toggle(
+            "active", year === 2027
+        );
+
+        season2026.setAttribute(
+            "aria-pressed", String(year === 2026)
+        );
+
+        season2027.setAttribute(
+            "aria-pressed", String(year === 2027)
+        );
+
+
+        races.forEach(function(race, index) {
+
+            const column = document.createElement("div");
+
+            column.className =
+                "col-12 col-md-6 col-xl-4";
+
+
+            // TABLER CARD
+
+            const card = document.createElement("article");
+
+            card.className = "card race-card";
+
+            if (race[0] === "Türkiye") {
+                card.classList.add("turkiye");
+            }
+
+
+            const body = document.createElement("div");
+
+            body.className = "card-body";
+
+
+            // YARIS NUMARASI
+
+            const number = document.createElement("p");
+
+            number.className = "race-number mb-3";
+
+            number.textContent =
+                "ROUND " + (index + 1);
+
+
+            // GRAND PRIX ADI
+
+            const name = document.createElement("h3");
+
+            name.className = "mb-3";
+
+            name.textContent =
+                race[0] + " Grand Prix";
+
+
+            // TARIH
+
+            const date = document.createElement("p");
+
+            date.className = "fw-bold mb-2";
+
+            date.textContent = race[1] + " " + year;
+
+
+            // PIST
+
+            const track = document.createElement("p");
+
+            track.className = "race-track mb-0";
+
+            track.textContent = "Pist: " + race[2];
+
+
+            // YARIŞ NUMARASI
+body.appendChild(number);
+
+// GRAND PRIX ADI
+body.appendChild(name);
+
+
+// =======================================
+// PİST ÇİZİMİ
+// =======================================
+
+// Pist görselinin adresini al
+const circuitImageUrl =
+    window.apexGetCircuitMap(race[2]);
+
+// Görsel kutusunu oluştur
+const mapBox = document.createElement("div");
+
+mapBox.className = "circuit-map mb-3";
+
+if (circuitImageUrl) {
+
+    const mapImage = document.createElement("img");
+
+    mapImage.src = circuitImageUrl;
+
+    mapImage.alt =
+        race[2] + " pistinin çizimi";
+
+    mapImage.loading = "lazy";
+
+    // Görsel yüklenemezse
+    mapImage.onerror = function () {
+
+        mapBox.replaceChildren();
+
+        mapBox.classList.add("circuit-map--missing");
+
+        mapBox.textContent =
+            "Pist çizimi yüklenemedi.";
+
+    };
+
+    mapBox.appendChild(mapImage);
+
+} else {
+
+    mapBox.classList.add("circuit-map--missing");
+
+    mapBox.textContent =
+        "Pist çizimi yakında eklenecek.";
+
+}
+
+// Pist görselini karta ekle
+body.appendChild(mapBox);
+
+
+// TARİH VE PİST BİLGİLERİ
+body.appendChild(date);
+body.appendChild(track);
+            // =======================================
+            // PİSTİ İNCELE BUTONU
+            // =======================================
+
+            const detailButton = document.createElement("a");
+
+            detailButton.href =
+                "circuit-detail.html?year=" +
+                year +
+                "&round=" +
+                (index + 1);
+
+            detailButton.className =
+                "btn btn-outline-danger mt-3";
+
+            detailButton.textContent =
+                "Pisti İncele →";
+
+            body.appendChild(detailButton);
+            card.appendChild(body);
+            column.appendChild(card);
+
+            raceGrid.appendChild(column);
+
+        });
+
+    }
+
+
+    // BUTONLARA TIKLAMA
+
+    season2026.addEventListener("click", function() {
+        showSeason(2026);
+    });
+
+    season2027.addEventListener("click", function() {
+        showSeason(2027);
+    });
+
+
+    // SAYFA ILK ACILDIGINDA
+
+    showSeason(2026);
+
+</script>
+<script src="../assets/js/site-layout.js"></script>
+</body>
+</html>

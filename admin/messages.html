@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gelen Mesajlar | APEX GRID Admin</title>
+
+    <!-- TABLER CSS -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/css/tabler.min.css"
+    >
+
+    <style>
+
+        body {
+            background: #151515;
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SOL YÖNETİM MENÜSÜ */
+
+        .admin-sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background: #252525;
+            border-right: 1px solid #383838;
+            padding: 24px 15px;
+        }
+
+        .admin-brand {
+            display: block;
+            color: #e10600;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-decoration: none;
+            margin-bottom: 30px;
+        }
+
+        .admin-sidebar .nav-link {
+            display: block;
+            padding: 13px 0;
+            color: #cccccc;
+        }
+
+        .admin-sidebar .nav-link:hover,
+        .admin-sidebar .nav-link.active {
+            color: #ff4545;
+        }
+
+        /* SAĞ İÇERİK ALANI */
+
+        .admin-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .admin-topbar {
+            padding: 18px 24px;
+            border-bottom: 1px solid #383838;
+            background: #252525;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .admin-content {
+            padding: 30px 24px;
+        }
+
+        .message-card {
+            border-top: 3px solid #e10600;
+        }
+
+        .message-text {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            margin-top: 12px;
+            color: #dddddd;
+        }
+
+        .message-table td {
+            vertical-align: middle;
+        }
+
+        /* MOBİL GÖRÜNÜM */
+
+        @media (max-width: 768px) {
+
+            .admin-layout {
+                flex-direction: column;
+            }
+
+            .admin-sidebar {
+                width: 100%;
+                border-right: 0;
+                border-bottom: 1px solid #383838;
+            }
+
+            .admin-sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px 20px;
+            }
+
+            .admin-content {
+                padding: 20px 15px;
+            }
+
+        }
+
+    </style>
+<!-- DEMO ADMIN OTURUM KONTROLÜ -->
+<script src="../assets/js/admin-session.js"></script>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- ================================== -->
+    <!-- SOL MENÜ -->
+    <!-- ================================== -->
+
+    <aside class="admin-sidebar">
+
+        <a class="admin-brand" href="index.html">
+            APEX GRID
+        </a>
+
+        <nav aria-label="Yönetim menüsü">
+
+            <a class="nav-link" href="index.html">
+                Dashboard
+            </a>
+
+            <a class="nav-link" href="products.html">
+                Ürün Yönetimi
+            </a>
+
+            <a class="nav-link" href="announcements.html">
+                Duyuru Yönetimi
+            </a>
+
+            <a class="nav-link active"
+               aria-current="page"
+               href="messages.html">
+                Gelen Mesajlar
+            </a>
+
+            <hr>
+
+            <a class="nav-link" href="../index.html">
+                ← Kullanıcı Sitesine Dön
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- ================================== -->
+    <!-- SAĞ TARAF -->
+    <!-- ================================== -->
+
+    <div class="admin-main">
+
+        <!-- ÜST BAR -->
+
+        <header class="admin-topbar">
+
+            <strong>
+                APEX GRID Yönetim Paneli
+            </strong>
+
+            <span class="badge bg-red-lt">
+                DEMO ADMIN
+            </span>
+
+        </header>
+
+
+        <!-- SAYFA İÇERİĞİ -->
+
+        <main class="admin-content">
+
+            <p class="text-danger fw-bold">
+                APEX GRID / YÖNETİM
+            </p>
+
+            <h1 class="mb-3">
+                Gelen Mesajlar
+            </h1>
+
+            <p class="text-secondary mb-4">
+                Kullanıcıların iletişim formundan
+                gönderdiği şikâyet ve önerileri
+                buradan yönetebilirsiniz.
+            </p>
+
+
+            <!-- MESAJ SAYILARI -->
+
+            <div class="row row-cards mb-4">
+
+                <div class="col-12 col-md-6">
+
+                    <div class="card">
+
+                        <div class="card-body">
+
+                            <div class="text-secondary mb-2">
+                                Toplam Mesaj
+                            </div>
+
+                            <div class="h1 mb-0" id="totalMessages">
+                                0
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-12 col-md-6">
+
+                    <div class="card">
+
+                        <div class="card-body">
+
+                            <div class="text-secondary mb-2">
+                                Yeni Mesaj
+                            </div>
+
+                            <div class="h1 text-danger mb-0"
+                                 id="newMessages">
+                                0
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MESAJ TABLOSU -->
+
+            <section class="card message-card">
+
+                <div class="card-header">
+
+                    <h2 class="card-title">
+                        İletişim Formu Mesajları
+                    </h2>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table table-vcenter card-table message-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Tarih</th>
+
+                                <th>E-posta</th>
+
+                                <th>Konu ve Mesaj</th>
+
+                                <th>Durum</th>
+
+                                <th>İşlemler</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="messagesTable">
+
+                            <!-- MESAJLAR BURAYA GELECEK -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <div class="alert alert-info mt-4">
+
+                Bu ekran eğitim amaçlıdır.
+
+                Mesajlar tarayıcının localStorage
+                alanında tutulmaktadır.
+
+                Gerçek e-posta gönderimi yapılmamaktadır.
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- TABLER JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/js/tabler.min.js"></script>
+
+
+<!-- MESAJ YÖNETİMİ -->
+
+<script>
+
+    const STORAGE_KEY = "apexMessages";
+
+    let messages = [];
+
+    const messagesTable =
+        document.getElementById("messagesTable");
+
+    const totalMessages =
+        document.getElementById("totalMessages");
+
+    const newMessages =
+        document.getElementById("newMessages");
+
+
+    // KAYDEDİLMİŞ MESAJLARI OKU
+
+    function loadMessages() {
+
+        try {
+
+            const saved =
+                localStorage.getItem(STORAGE_KEY);
+
+            const parsed = saved
+                ? JSON.parse(saved)
+                : [];
+
+            messages = Array.isArray(parsed)
+                ? parsed
+                : [];
+
+        } catch (error) {
+
+            console.error("Mesajlar okunamadı:", error);
+
+            messages = [];
+
+        }
+
+    }
+
+
+    // MESAJLARI KAYDET
+
+    function saveMessages() {
+
+        try {
+
+            localStorage.setItem(
+                STORAGE_KEY,
+                JSON.stringify(messages)
+            );
+
+            return true;
+
+        } catch (error) {
+
+            console.error("Mesajlar kaydedilemedi:", error);
+
+            alert("Mesaj değişikliği kaydedilemedi.");
+
+            return false;
+
+        }
+
+    }
+
+
+    // TARİHİ TÜRKÇE GÖSTER
+
+    function formatDate(value) {
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return "Tarih belirtilmedi";
+        }
+
+        return date.toLocaleString("tr-TR");
+
+    }
+
+
+    // TABLO HÜCRESİ OLUŞTUR
+
+    function createCell(text) {
+
+        const td = document.createElement("td");
+
+        td.textContent = String(text ?? "");
+
+        return td;
+
+    }
+
+
+    // MESAJLARI EKRANA YAZ
+
+    function renderMessages() {
+
+        messagesTable.replaceChildren();
+
+        totalMessages.textContent = messages.length;
+
+        newMessages.textContent = messages.filter(
+            message => message.status !== "İncelendi"
+        ).length;
+
+
+        // MESAJ YOKSA
+
+        if (messages.length === 0) {
+
+            const row = document.createElement("tr");
+
+            const cell = document.createElement("td");
+
+            cell.colSpan = 5;
+
+            cell.className =
+                "text-center text-secondary py-5";
+
+            cell.textContent =
+                "Henüz gelen mesaj bulunmuyor.";
+
+            row.appendChild(cell);
+
+            messagesTable.appendChild(row);
+
+            return;
+
+        }
+
+
+        // EN YENİ MESAJ EN ÜSTTE
+
+        const sortedMessages = [...messages].sort(
+            (a, b) =>
+                new Date(b.date).getTime() -
+                new Date(a.date).getTime()
+        );
+
+
+        sortedMessages.forEach(function(message) {
+
+            const row = document.createElement("tr");
+
+
+            // TARİH
+
+            row.appendChild(
+                createCell(formatDate(message.date))
+            );
+
+
+            // E-POSTA
+
+            row.appendChild(
+                createCell(message.email)
+            );
+
+
+            // KONU VE MESAJ
+
+            const contentCell =
+                document.createElement("td");
+
+            const subject =
+                document.createElement("strong");
+
+            subject.textContent =
+                message.subject || "Konu belirtilmedi";
+
+            const details =
+                document.createElement("details");
+
+            details.className = "mt-2";
+
+            const summary =
+                document.createElement("summary");
+
+            summary.textContent = "Mesajı Oku";
+
+            const messageText =
+                document.createElement("div");
+
+            messageText.className = "message-text";
+
+            messageText.textContent =
+                message.message || "";
+
+            details.appendChild(summary);
+
+            details.appendChild(messageText);
+
+            contentCell.appendChild(subject);
+
+            contentCell.appendChild(details);
+
+            row.appendChild(contentCell);
+
+
+            // DURUM
+
+            const statusCell =
+                document.createElement("td");
+
+            const statusBadge =
+                document.createElement("span");
+
+            const isReviewed =
+                message.status === "İncelendi";
+
+            statusBadge.className = isReviewed
+                ? "badge bg-green-lt"
+                : "badge bg-red-lt";
+
+            statusBadge.textContent = isReviewed
+                ? "İncelendi"
+                : "Yeni";
+
+            statusCell.appendChild(statusBadge);
+
+            row.appendChild(statusCell);
+
+
+            // İŞLEM BUTONLARI
+
+            const actionsCell =
+                document.createElement("td");
+
+            const actions =
+                document.createElement("div");
+
+            actions.className =
+                "d-flex flex-wrap gap-2";
+
+
+            // DURUM DEĞİŞTİR
+
+            const statusButton =
+                document.createElement("button");
+
+            statusButton.type = "button";
+
+            statusButton.className =
+                "btn btn-outline-success btn-sm";
+
+            statusButton.textContent = isReviewed
+                ? "Yeni Yap"
+                : "İncelendi Yap";
+
+            statusButton.addEventListener(
+                "click",
+                function() {
+
+                    const previousStatus =
+                        message.status;
+
+                    message.status = isReviewed
+                        ? "Yeni"
+                        : "İncelendi";
+
+                    if (!saveMessages()) {
+                        message.status = previousStatus;
+                        return;
+                    }
+
+                    renderMessages();
+
+                }
+            );
+
+
+            // MESAJ SİL
+
+            const deleteButton =
+                document.createElement("button");
+
+            deleteButton.type = "button";
+
+            deleteButton.className =
+                "btn btn-outline-danger btn-sm";
+
+            deleteButton.textContent = "Sil";
+
+            deleteButton.addEventListener(
+                "click",
+                function() {
+
+                    const approved = confirm(
+                        "Bu mesajı silmek istiyor musunuz?"
+                    );
+
+                    if (!approved) {
+                        return;
+                    }
+
+                    const previousMessages = messages;
+
+                    messages = messages.filter(
+                        item => item !== message
+                    );
+
+                    if (!saveMessages()) {
+                        messages = previousMessages;
+                        return;
+                    }
+
+                    renderMessages();
+
+                }
+            );
+
+
+            actions.appendChild(statusButton);
+
+            actions.appendChild(deleteButton);
+
+            actionsCell.appendChild(actions);
+
+            row.appendChild(actionsCell);
+
+
+            // SATIRI TABLOYA EKLE
+
+            messagesTable.appendChild(row);
+
+        });
+
+    }
+
+
+    // SAYFA AÇILINCA ÇALIŞTIR
+
+    loadMessages();
+
+    renderMessages();
+
+</script>
+<script src="../assets/js/admin-menu.js"></script>
+</body>
+</html>

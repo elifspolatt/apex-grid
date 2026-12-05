@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Formula 1 İstatistikleri | APEX GRID</title>
+
+    <!-- TABLER CSS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/css/tabler.min.css">
+
+    <!-- APEX GRID CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        .stat-card {
+            border-top: 3px solid #e10600;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .stat-label {
+            color: #bbbbbb;
+            font-size: 14px;
+        }
+
+        .champion-card {
+            background: linear-gradient(135deg, #351014, #1c1c21);
+            border: 1px solid #e10600;
+        }
+
+        .champion-name {
+            font-size: clamp(28px, 5vw, 48px);
+            font-weight: 900;
+            color: #ffffff;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- HEADER -->
+
+    <header class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-xl">
+
+            <a class="navbar-brand text-white" href="../index.html">
+                APEX GRID
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainMenu"
+                    aria-controls="mainMenu"
+                    aria-expanded="false"
+                    aria-label="Menüyü aç">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <nav class="collapse navbar-collapse"
+                 id="mainMenu"
+                 aria-label="Ana menü">
+
+                <div class="navbar-nav ms-auto">
+
+                    <a class="nav-link" href="../index.html">
+                        Ana Sayfa
+                    </a>
+
+                    <a class="nav-link" href="drivers.html">
+                        Pilotlar
+                    </a>
+
+                    <a class="nav-link" href="calendar.html">
+                        Yarış Takvimi
+                    </a>
+
+                    <a class="nav-link active" href="statistics.html">
+                        İstatistikler
+                    </a>
+
+                    <a class="nav-link" href="announcements.html">
+                        Duyurular
+                    </a>
+
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+
+    <div class="page-wrapper">
+
+        <!-- SAYFA BASLIGI -->
+
+        <div class="page-header">
+
+            <div class="container-xl">
+
+                <p class="text-danger fw-bold mb-2">
+                    APEX GRID / FORMULA 1
+                </p>
+
+                <h1 class="page-title">
+                    2026 Formula 1 İstatistikleri
+                </h1>
+
+                <p class="text-secondary mt-3">
+                    Pilotların performanslarını, galibiyet sayılarını
+                    ve sezonun öne çıkan rekorlarını keşfedin.
+                </p>
+
+                <p class="text-secondary small">
+                    Veri tarihi: 25 Kasım 2026
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ANA ICERIK -->
+
+        <main class="page-body">
+
+            <div class="container-xl">
+
+                <!-- ISTATISTIK KARTLARI -->
+
+                <div class="row row-cards mb-4">
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+
+                        <div class="card stat-card h-100">
+
+                            <div class="card-body">
+
+                                <p class="stat-label">
+                                    Tamamlanan Yarış
+                                </p>
+
+                                <div class="stat-number">
+                                    21
+                                </div>
+
+                                <p class="text-secondary mb-0">
+                                    2026 sezonu
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+
+                        <div class="card stat-card h-100">
+
+                            <div class="card-body">
+
+                                <p class="stat-label">
+                                    Farklı Yarış Galibi
+                                </p>
+
+                                <div class="stat-number">
+                                    6
+                                </div>
+
+                                <p class="text-secondary mb-0">
+                                    21 yarışta
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+
+                        <div class="card stat-card h-100">
+
+                            <div class="card-body">
+
+                                <p class="stat-label">
+                                    En Çok Galibiyet
+                                </p>
+
+                                <div class="stat-number">
+                                    9
+                                </div>
+
+                                <p class="text-secondary mb-0">
+                                    Kimi Antonelli
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+
+                        <div class="card stat-card h-100">
+
+                            <div class="card-body">
+
+                                <p class="stat-label">
+                                    En Hızlı Pit Stop
+                                </p>
+
+                                <div class="stat-number">
+                                    1,99 sn
+                                </div>
+
+                                <p class="text-secondary mb-0">
+                                    Racing Bulls
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 2026 SAMPIYONU -->
+
+                <section class="card champion-card mb-4">
+
+                    <div class="card-body p-4 p-lg-5">
+
+                        <p class="text-danger fw-bold">
+                            2026 WORLD CHAMPION
+                        </p>
+
+                        <h2 class="champion-name">
+                            KIMI ANTONELLI
+                        </h2>
+
+                        <p class="fs-4 mb-3">
+                            Mercedes Formula 1 Team
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-3">
+
+                            <span class="badge bg-red-lt">
+                                Dünya Şampiyonu
+                            </span>
+
+                            <span class="badge bg-dark">
+                                402 Puan
+                            </span>
+
+                            <span class="badge bg-dark">
+                                9 Galibiyet
+                            </span>
+
+                        </div>
+
+                        <p class="text-secondary mt-4 mb-0">
+                            2026 sezonunda dünya şampiyonluğunu
+                            elde eden Kimi Antonelli,
+                            sezonun öne çıkan pilotu oldu.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- GALIBIYET GRAFIGI -->
+
+                <section class="card mb-4">
+
+                    <div class="card-header">
+
+                        <h2 class="card-title">
+                            2026 Yarış Galibiyetleri
+                        </h2>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <p class="text-secondary">
+                            Pilotların tamamlanan 21 yarışta
+                            elde ettikleri galibiyet sayıları.
+                        </p>
+
+                        <div id="winsChart"></div>
+
+                        <p class="text-secondary small mt-3 mb-0">
+                            Grafik, 25 Kasım 2026 tarihine kadar
+                            tamamlanan yarışları kapsamaktadır.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- TABLOLAR -->
+
+                <div class="row row-cards">
+
+                    <!-- GALIBIYET TABLOSU -->
+
+                    <div class="col-12 col-lg-6">
+
+                        <section class="card h-100">
+
+                            <div class="card-header">
+
+                                <h2 class="card-title">
+                                    Pilot Galibiyet Sıralaması
+                                </h2>
+
+                            </div>
+
+                            <div class="table-responsive">
+
+                                <table class="table table-vcenter card-table">
+
+                                    <thead>
+                                        <tr>
+                                            <th>Pilot</th>
+                                            <th>Galibiyet</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="winsTable"></tbody>
+
+                                </table>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+
+                    <!-- EN HIZLI TURLAR -->
+
+                    <div class="col-12 col-lg-6">
+
+                        <section class="card h-100">
+
+                            <div class="card-header">
+
+                                <h2 class="card-title">
+                                    Seçili Yarışların En Hızlı Turları
+                                </h2>
+
+                            </div>
+
+                            <div class="table-responsive">
+
+                                <table class="table table-vcenter card-table">
+
+                                    <thead>
+                                        <tr>
+                                            <th>Yarış</th>
+                                            <th>Pilot</th>
+                                            <th>Tur Süresi</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+
+                                        <tr>
+                                            <td>Monako</td>
+                                            <td>Kimi Antonelli</td>
+                                            <td>1:13.481</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Kanada</td>
+                                            <td>Kimi Antonelli</td>
+                                            <td>1:14.210</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Avusturya</td>
+                                            <td>Kimi Antonelli</td>
+                                            <td>1:10.374</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>İtalya</td>
+                                            <td>Kimi Antonelli</td>
+                                            <td>1:23.504</td>
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                            <div class="card-footer text-secondary small">
+                                Tur süreleri farklı pistlere ait olduğundan
+                                doğrudan hız karşılaştırması değildir.
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PIT STOP REKORU -->
+
+                <section class="card mt-4">
+
+                    <div class="card-body">
+
+                        <p class="text-danger fw-bold">
+                            PIT STOP HIGHLIGHT
+                        </p>
+
+                        <h2 class="h3">
+                            Racing Bulls — 1,99 Saniye
+                        </h2>
+
+                        <p class="text-secondary mb-0">
+                            2026 Macaristan Grand Prix'sinde
+                            gerçekleştirilen pit stop,
+                            25 Kasım itibarıyla sezonun
+                            en hızlı pit stopudur.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- KAYNAKLAR -->
+
+                <section class="alert alert-info mt-5">
+
+                    <h2 class="h4">Veri Kaynakları</h2>
+
+                    <p>
+                        Bu sayfadaki istatistikler Formula 1'in
+                        resmî sonuçlarından derlenmiştir.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3">
+
+                        <a href="https://www.formula1.com/en/results/2026/races"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="alert-link">
+                            Yarış Sonuçları
+                        </a>
+
+                        <a href="https://www.formula1.com/en/results/2026/drivers"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="alert-link">
+                            Pilot Sıralaması
+                        </a>
+
+                        <a href="https://www.formula1.com/en/results/2026/awards/fastest-pit-stops"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="alert-link">
+                            Pit Stop İstatistikleri
+                        </a>
+
+                        <a href="https://www.formula1.com/en/results/2026/awards/fastest-laps"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="alert-link">
+                            En Hızlı Turlar
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer border-top py-4">
+
+            <div class="container-xl">
+
+                <p class="mb-0 text-secondary">
+                    © 2026 APEX GRID |
+                    Eğitim Amaçlı Web Tasarımı Projesi
+                </p>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+</div>
+
+
+<!-- TABLER JAVASCRIPT -->
+
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/js/tabler.min.js"></script>
+
+<!-- GRAFIK KUTUPHANESI -->
+
+<script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.1/dist/apexcharts.min.js"></script>
+
+<script>
+
+    // 2026 PILOT GALIBIYETLERI
+
+    const driverWins = [
+
+        { name: "Kimi Antonelli", wins: 9 },
+        { name: "Max Verstappen", wins: 4 },
+        { name: "George Russell", wins: 3 },
+        { name: "Lando Norris", wins: 3 },
+        { name: "Lewis Hamilton", wins: 1 },
+        { name: "Charles Leclerc", wins: 1 }
+
+    ];
+
+
+    // GALIBIYET TABLOSUNU OLUSTUR
+
+    const winsTable = document.getElementById("winsTable");
+
+    driverWins.forEach(function(driver) {
+
+        const row = document.createElement("tr");
+
+        const nameCell = document.createElement("td");
+        nameCell.textContent = driver.name;
+
+        const winsCell = document.createElement("td");
+        winsCell.textContent = driver.wins;
+
+        row.appendChild(nameCell);
+        row.appendChild(winsCell);
+
+        winsTable.appendChild(row);
+
+    });
+
+
+    // GRAFIGI OLUSTUR
+
+    if (typeof ApexCharts !== "undefined") {
+
+        const chartOptions = {
+
+            chart: {
+                type: "bar",
+                height: 360,
+                toolbar: {
+                    show: false
+                },
+                background: "transparent"
+            },
+
+            theme: {
+                mode: "dark"
+            },
+
+            series: [
+                {
+                    name: "Galibiyet",
+                    data: driverWins.map(function(driver) {
+                        return driver.wins;
+                    })
+                }
+            ],
+
+            xaxis: {
+                categories: driverWins.map(function(driver) {
+                    return driver.name;
+                }),
+
+                labels: {
+                    rotate: -45
+                }
+            },
+
+            yaxis: {
+                min: 0,
+                max: 10,
+                tickAmount: 5
+            },
+
+            plotOptions: {
+                bar: {
+                    borderRadius: 4,
+                    columnWidth: "50%"
+                }
+            },
+
+            colors: ["#e10600"],
+
+            dataLabels: {
+                enabled: true
+            },
+
+            grid: {
+                borderColor: "#34343b"
+            }
+
+        };
+
+
+        const chart = new ApexCharts(
+            document.querySelector("#winsChart"),
+            chartOptions
+        );
+
+        chart.render();
+
+    } else {
+
+        document.getElementById("winsChart").textContent =
+            "Grafik yüklenemedi. İnternet bağlantısını kontrol edin.";
+
+    }
+
+</script>
+<script src="../assets/js/site-layout.js"></script>
+<script src="../assets/js/standings-data.js"></script>
+<script src="../assets/js/statistics-extras.js"></script>
+</body>
+</html>

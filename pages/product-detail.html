@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+            content="width=device-width, initial-scale=1.0">
+        <title>Ürün Detayı | APEX GRID </title>
+        
+        <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/css/tabler.min.css">
+        <link rel="stylesheet" href="../assets/css/style.css">
+    </head>
+    <body>
+        <header class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container-xl">
+                <a class="navbar-brand text-white" href="../index.html">
+                    APEX GRID
+                </a>
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainMenu"
+                    aria-controls="mainMenu"
+                    aria-expanded="false"
+                    aria-label="Menüyü aç">
+                    
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <nav class="collapse navbar-collapse" id="mainMenu" aria-label="Ana menü">
+                    <div class="navbar-nav ms-auto">
+                        <a class="nav-link" href="../index.html">Ana Sayfa</a>
+                        <a class="nav-link" href="#">Yarışlar</a>
+                        <a class="nav-link" href="#">İstatistikler</a>
+                        <a class="nav-link" href="#">Ürünlerimiz</a>
+                        <a class="nav-link" href="#">İletişim</a>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <main class="container-xl py-5">
+            <a href="../index.html" class="text-secondary d-inline-block mb-4"> ← Ana Sayfaya Dön</a>
+            <div id="productNotFound" class="alert alert-warning d-none">Aradığınız ürün bulunamadı.</div>
+            <section id="productDetail" class="row g-4 align-items-center">
+                <div class="col-12 col-lg-6">
+                    <div id="productVisual" class="product-visual">
+                        <span id="productVisualText"></span>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <p class="text-danger fw-bold">
+                        APEX COLLECTION
+                    </p>
+                    <h1 id="productName" class="display-5 fw-bold"></h1>
+                    <p id="productDescription" class="lead text-secondary mt-3"></p>
+                    <h2 id="productPrice" class="text-danger mt-4"></h2>
+                    <hr class="my-4">
+                    <h3>Ürün Özellikleri</h3>
+                    <ul id="productFeatures" class="mt-3"></ul>
+                    <!-- SEPETE EKLE ALANI -->
+
+                <div class="card mt-4">
+
+                    <div class="card-body">
+
+                        <h3 class="card-title mb-4">
+                            Ürün Seçenekleri
+                        </h3>
+
+                        <div class="row g-3">
+
+                            <!-- BEDEN -->
+
+                            <div class="col-12 col-sm-6" id="sizeGroup">
+
+                                <label for="productSize" class="form-label">
+                                    Beden
+                                </label>
+
+                                <select id="productSize" class="form-select">
+
+                                    <option value="S">S</option>
+                                    <option value="M" selected>M</option>
+                                    <option value="L">L</option>
+                                    <option value="XL">XL</option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- ADET -->
+
+                            <div class="col-12 col-sm-6">
+
+                                <label for="productQuantity" class="form-label">
+                                    Adet
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="productQuantity"
+                                    class="form-control"
+                                    value="1"
+                                    min="1"
+                                    max="10"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2 mt-4">
+
+                            <button
+                                type="button"
+                                id="addToCartButton"
+                                class="btn btn-danger">
+
+                                Sepete Ekle
+
+                            </button>
+
+                            <a href="cart.html" class="btn btn-outline-light">
+                                Sepetime Git →
+                            </a>
+
+                        </div>
+
+                        <div
+                            id="cartResult"
+                            class="mt-3"
+                            role="status"
+                            aria-live="polite">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                    <div class="alert alert-info mt-4">
+                        Bu ürün eğitim amaçlı bir katalog örneğidir. Gerçek satış yapılmamaktadır.
+                    </div>
+                    <a href="../index.html" class="btn btn-danger mt-3"> Diğer Ürünleri Keşfet</a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="border-top py-4">
+            <div class="container-xl">
+                <p class="mb-0 text-secondary">
+                    © 2026 APEX GRID | Eğitim Amaçlı Web Tasarımı Projesi
+                </p>
+            </div>
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/js/tabler.min.js"></script>
+        <script src="../assets/js/catalog.js"></script>
+        <script src="../assets/js/cart.js"></script>
+        <script src="../assets/js/site-layout.js"></script>
+    </body>
+</html>

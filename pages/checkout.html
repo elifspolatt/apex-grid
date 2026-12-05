@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sipariş Oluştur | APEX GRID</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/css/tabler.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/style.css"
+    >
+
+    <style>
+
+        .checkout-card {
+            border-top: 3px solid #e10600;
+        }
+
+        .checkout-total {
+            font-size: 30px;
+            font-weight: 800;
+            color: #ff4545;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ORTAK MENU ICIN HEADER -->
+
+    <header class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+        <div class="container-xl">
+
+            <a class="navbar-brand" href="../index.html">
+                APEX GRID
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="container-xl py-5">
+
+        <p class="text-danger fw-bold mb-2">
+            APEX COLLECTION / CHECKOUT
+        </p>
+
+        <h1 class="display-5 fw-bold mb-3">
+            Sipariş Oluştur
+        </h1>
+
+        <p class="text-secondary mb-4">
+            Siparişinizi tamamlamak için
+            bilgilerinizi girin.
+        </p>
+
+
+        <!-- UYARI -->
+
+        <div class="alert alert-info mb-4">
+
+            Bu sayfa eğitim amaçlı bir sipariş
+            simülasyonudur.
+
+            Gerçek ödeme veya gönderim yapılmaz.
+            Test için örnek müşteri bilgileri kullanın.
+
+        </div>
+
+
+        <!-- SIPARIS BASARILI -->
+
+        <section
+            id="orderSuccess"
+            class="card checkout-card d-none">
+
+            <div class="card-body p-4">
+
+                <h2 class="text-success">
+                    Siparişiniz Oluşturuldu!
+                </h2>
+
+                <p class="mt-3">
+                    Sipariş Numaranız:
+                </p>
+
+                <p
+                    id="successOrderId"
+                    class="h2 text-danger">
+                </p>
+
+                <p class="text-secondary">
+
+                    Siparişiniz demo sistemine kaydedildi.
+
+                </p>
+
+                <p>
+
+                    Sipariş Durumu:
+                    <strong>Yeni</strong>
+
+                </p>
+
+                <a
+                    href="products.html"
+                    class="btn btn-danger mt-3">
+
+                    Alışverişe Devam Et
+
+                </a>
+
+                <a
+                    href="my-orders.html"
+                    class="btn btn-outline-light mt-3 ms-2">
+
+                    Siparişlerim →
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- SIPARIS FORMU -->
+
+        <div id="checkoutContent" class="row g-4">
+
+            <!-- MUSTERI BILGILERI -->
+
+            <div class="col-12 col-lg-7">
+
+                <section class="card checkout-card">
+
+                    <div class="card-header">
+
+                        <h2 class="card-title">
+                            Müşteri Bilgileri
+                        </h2>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <form id="checkoutForm">
+
+                            <!-- AD SOYAD -->
+
+                            <div class="mb-3">
+
+                                <label
+                                    for="customerName"
+                                    class="form-label">
+
+                                    Ad Soyad *
+
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="customerName"
+                                    class="form-control"
+                                    maxlength="100"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- E-POSTA -->
+
+                            <div class="mb-3">
+
+                                <label
+                                    for="customerEmail"
+                                    class="form-label">
+
+                                    E-posta Adresi *
+
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="customerEmail"
+                                    class="form-control"
+                                    maxlength="150"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- ADRES -->
+
+                            <div class="mb-3">
+
+                                <label
+                                    for="customerAddress"
+                                    class="form-label">
+
+                                    Teslimat Adresi *
+
+                                </label>
+
+                                <textarea
+                                    id="customerAddress"
+                                    class="form-control"
+                                    rows="3"
+                                    maxlength="500"
+                                    required></textarea>
+
+                            </div>
+
+
+                            <!-- NOT -->
+
+                            <div class="mb-4">
+
+                                <label
+                                    for="customerNote"
+                                    class="form-label">
+
+                                    Sipariş Notu (İsteğe Bağlı)
+
+                                </label>
+
+                                <textarea
+                                    id="customerNote"
+                                    class="form-control"
+                                    rows="2"
+                                    maxlength="500"></textarea>
+
+                            </div>
+
+
+                            <button
+                                type="submit"
+                                id="confirmOrderButton"
+                                class="btn btn-danger w-100">
+
+                                Siparişi Onayla →
+
+                            </button>
+
+                            <div
+                                id="checkoutResult"
+                                class="mt-3"
+                                role="status"
+                                aria-live="polite">
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- SIPARIS OZETI -->
+
+            <div class="col-12 col-lg-5">
+
+                <section class="card checkout-card">
+
+                    <div class="card-header">
+
+                        <h2 class="card-title">
+                            Sipariş Özeti
+                        </h2>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <div id="checkoutItems"></div>
+
+                        <hr>
+
+                        <p class="text-secondary mb-2">
+                            Toplam Tutar
+                        </p>
+
+                        <div
+                            id="checkoutTotal"
+                            class="checkout-total">
+
+                            0 TL
+
+                        </div>
+
+                        <a
+                            href="cart.html"
+                            class="btn btn-outline-light mt-4">
+
+                            ← Sepete Dön
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ORTAK FOOTER ICIN -->
+
+    <footer class="footer border-top py-4">
+
+        <div class="container-xl">
+
+            <p class="text-secondary mb-0">
+                © 2026 APEX GRID
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/js/tabler.min.js"></script>
+
+    <script src="../assets/js/catalog.js"></script>
+
+    <script src="../assets/js/user-auth.js"></script>
+
+    <script src="../assets/js/orders.js"></script>
+
+    <script src="../assets/js/site-layout.js"></script>
+
+    <script>
+
+        const checkoutForm =
+            document.getElementById("checkoutForm");
+
+        const checkoutItems =
+            document.getElementById("checkoutItems");
+
+        const checkoutTotal =
+            document.getElementById("checkoutTotal");
+
+        const checkoutResult =
+            document.getElementById("checkoutResult");
+
+        const checkoutContent =
+            document.getElementById("checkoutContent");
+
+        const orderSuccess =
+            document.getElementById("orderSuccess");
+
+
+        // FIYAT BICIMI
+
+        function formatPrice(price) {
+
+            return Number(price).toLocaleString("tr-TR") +
+                " TL";
+
+        }
+
+
+        // SEPETI OKU
+
+        function readCheckoutCart() {
+
+            try {
+
+                const saved =
+                    localStorage.getItem("apexCart");
+
+                const cart =
+                    saved ? JSON.parse(saved) : [];
+
+                return Array.isArray(cart) ? cart : [];
+
+            } catch (error) {
+
+                return [];
+
+            }
+
+        }
+
+
+        // SIPARIS OZETINI GOSTER
+
+        function renderCheckout() {
+
+            const cart = readCheckoutCart();
+
+            const products = window.apexGetProducts();
+
+            checkoutItems.replaceChildren();
+
+            if (cart.length === 0) {
+
+                checkoutContent.replaceChildren();
+
+                const warning =
+                    document.createElement("div");
+
+                warning.className = "alert alert-warning";
+
+                warning.textContent =
+                    "Sepetiniz boş. Önce ürün eklemelisiniz.";
+
+                const link = document.createElement("a");
+
+                link.href = "products.html";
+
+                link.className =
+                    "btn btn-danger d-inline-block ms-3";
+
+                link.textContent = "Ürünlere Git";
+
+                checkoutContent.appendChild(warning);
+
+                checkoutContent.appendChild(link);
+
+                return;
+
+            }
+
+
+            let total = 0;
+            let hasInvalidItem = false;
+
+
+            cart.forEach(function (item) {
+
+                const product = products.find(function (p) {
+
+                    return String(p.id) === String(item.id);
+
+                });
+
+                const quantity = Number(item.quantity);
+
+                const price = product
+                    ? Number(product.price)
+                    : NaN;
+
+                if (
+                    !product ||
+                    !Number.isInteger(quantity) ||
+                    quantity < 1 ||
+                    quantity > 99 ||
+                    !Number.isFinite(price) ||
+                    price < 0
+                ) {
+
+                    hasInvalidItem = true;
+
+                    return;
+
+                }
+
+                const subtotal = price * quantity;
+
+                total += subtotal;
+
+
+                const wrapper =
+                    document.createElement("div");
+
+                wrapper.className = "mb-3";
+
+
+                const name =
+                    document.createElement("strong");
+
+                name.textContent = product.name;
+
+
+                const details =
+                    document.createElement("p");
+
+                details.className =
+                    "text-secondary small mb-1";
+
+                details.textContent =
+                    "Beden: " + item.size +
+                    " | Adet: " + quantity;
+
+
+                const priceText =
+                    document.createElement("p");
+
+                priceText.className = "fw-bold mb-0";
+
+                priceText.textContent =
+                    formatPrice(subtotal);
+
+
+                wrapper.appendChild(name);
+
+                wrapper.appendChild(details);
+
+                wrapper.appendChild(priceText);
+
+                checkoutItems.appendChild(wrapper);
+
+            });
+
+
+            checkoutTotal.textContent = formatPrice(total);
+
+            if (hasInvalidItem) {
+
+                const warning =
+                    document.createElement("div");
+
+                warning.className =
+                    "alert alert-danger mt-3";
+
+                warning.textContent =
+                    "Sepette geçersiz veya kaldırılmış " +
+                    "ürün bulunuyor. Sepetinizi kontrol edin.";
+
+                checkoutItems.appendChild(warning);
+
+                document.getElementById(
+                    "confirmOrderButton"
+                ).disabled = true;
+
+            }
+
+        }
+
+
+        // SIPARISI OLUSTUR
+
+        checkoutForm.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+                const button =
+                    document.getElementById(
+                        "confirmOrderButton"
+                    );
+
+                button.disabled = true;
+
+
+                const customer = {
+
+                    name:
+                        document.getElementById(
+                            "customerName"
+                        ).value,
+
+                    email:
+                        document.getElementById(
+                            "customerEmail"
+                        ).value,
+
+                    address:
+                        document.getElementById(
+                            "customerAddress"
+                        ).value,
+
+                    note:
+                        document.getElementById(
+                            "customerNote"
+                        ).value
+
+                };
+
+
+                try {
+
+                    const order =
+                        window.apexOrders.createOrder(customer);
+
+                    document.getElementById(
+                        "successOrderId"
+                    ).textContent = order.id;
+
+                    checkoutContent.classList.add("d-none");
+
+                    orderSuccess.classList.remove("d-none");
+
+                    window.scrollTo({
+                        top: 0,
+                        behavior: "smooth"
+                    });
+
+                } catch (error) {
+
+                    checkoutResult.className =
+                        "alert alert-danger mt-3";
+
+                    checkoutResult.textContent =
+                        error.message;
+
+                    button.disabled = false;
+
+                }
+
+            }
+        );
+
+
+        // ==========================================
+// GIRIS YAPAN KULLANICI BILGILERI
+// ==========================================
+
+const checkoutUser =
+    window.apexUserAuth.getCurrentUser();
+
+if (checkoutUser) {
+
+    // AD SOYAD
+
+    const nameInput =
+        document.getElementById("customerName");
+
+    nameInput.value = checkoutUser.name;
+
+    nameInput.readOnly = true;
+
+
+    // E-POSTA
+
+    const emailInput =
+        document.getElementById("customerEmail");
+
+    emailInput.value = checkoutUser.email;
+
+    emailInput.readOnly = true;
+
+} else {
+
+    // MISAFIR SIPARISI UYARISI
+
+    checkoutResult.className =
+        "alert alert-warning mt-3";
+
+    checkoutResult.textContent =
+        "Misafir siparişleri Siparişlerim sayfasında görünmez. ";
+
+
+    const loginLink =
+        document.createElement("a");
+
+    loginLink.href = "user-login.html";
+
+    loginLink.className =
+        "alert-link";
+
+    loginLink.textContent =
+        "Demo hesabınızla giriş yapın.";
+
+    checkoutResult.appendChild(loginLink);
+
+}
+
+
+// SIPARIS OZETINI GOSTER
+
+renderCheckout();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>2026 Şampiyona Puanları | APEX GRID</title>
+
+    <!-- TABLER CSS -->
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/css/tabler.min.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/style.css">
+
+    <style>
+
+        .points-panel {
+            border-top: 3px solid #e10600;
+            overflow: hidden;
+        }
+
+        .points-panel .table {
+            margin: 0;
+        }
+
+        .points-panel .table td,
+        .points-panel .table th {
+            padding: 12px 18px;
+        }
+
+        .points-number {
+            font-weight: 800;
+            color: #ff5454;
+            font-size: 17px;
+        }
+
+        .points-leader {
+            font-size: 32px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .standings-graph {
+            min-height: 345px;
+        }
+
+        @media (max-width: 640px) {
+
+            .points-leader {
+                font-size: 24px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ORTAK UST MENU -->
+
+    <header class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+        <div class="container-xl">
+
+            <a class="navbar-brand" href="../index.html">
+                APEX GRID
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="container-xl py-5">
+
+        <p class="text-danger fw-bold mb-2">
+            APEX GRID / CHAMPIONSHIP
+        </p>
+
+        <h1 class="display-5 fw-bold mb-3">
+            2026 Şampiyona Puanları
+        </h1>
+
+        <p class="text-secondary mb-4">
+
+            Formula 1 Pilotlar ve Takımlar Dünya
+            Şampiyonası puan sıralamaları.
+
+            Veriler admin panelinden güncellenmektedir.
+
+        </p>
+
+
+        <!-- GUNCELLEME BILGISI -->
+
+        <div class="alert alert-info mb-4">
+
+            Son güncelleme:
+
+            <strong id="updatedAt">—</strong>
+
+            <br>
+
+            Kaynak:
+
+            <a id="officialDrivers"
+               href="https://www.formula1.com/en/results/2026/drivers"
+               class="alert-link"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Resmî Pilot Sıralaması
+
+            </a>
+
+            |
+
+            <a id="officialTeams"
+               href="https://www.formula1.com/en/results/2026/team"
+               class="alert-link"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Resmî Takım Sıralaması
+
+            </a>
+
+        </div>
+
+
+        <!-- SAMPIYONA LIDERLERI -->
+
+        <div class="row row-cards mb-4">
+
+            <div class="col-12 col-lg-6">
+
+                <section class="card points-panel h-100">
+
+                    <div class="card-body">
+
+                        <div class="text-secondary">
+                            Pilotlar Şampiyonası Lideri
+                        </div>
+
+                        <div class="points-leader mt-2"
+                             id="driverLeader">
+                            —
+                        </div>
+
+                        <div class="text-danger fw-bold"
+                             id="driverLeaderPoints">
+                            —
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <div class="col-12 col-lg-6">
+
+                <section class="card points-panel h-100">
+
+                    <div class="card-body">
+
+                        <div class="text-secondary">
+                            Takımlar Şampiyonası Lideri
+                        </div>
+
+                        <div class="points-leader mt-2"
+                             id="teamLeader">
+                            —
+                        </div>
+
+                        <div class="text-danger fw-bold"
+                             id="teamLeaderPoints">
+                            —
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+
+        <!-- GRAFIKLER -->
+
+        <div class="row row-cards mb-4">
+
+            <div class="col-12 col-xl-6">
+
+                <section class="card points-panel h-100">
+
+                    <div class="card-header">
+
+                        <h2 class="card-title">
+                            En Yüksek Puanlı 10 Pilot
+                        </h2>
+
+                    </div>
+
+                    <div id="driverChart"
+                         class="card-body standings-graph">
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <div class="col-12 col-xl-6">
+
+                <section class="card points-panel h-100">
+
+                    <div class="card-header">
+
+                        <h2 class="card-title">
+                            Takım Puanları
+                        </h2>
+
+                    </div>
+
+                    <div id="teamChart"
+                         class="card-body standings-graph">
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+
+        <!-- PUAN TABLOLARI -->
+
+        <div class="row row-cards">
+
+            <!-- PILOTLAR -->
+
+            <div class="col-12 col-xl-7">
+
+                <section class="card points-panel">
+
+                    <div class="card-header">
+
+                        <h2 class="card-title">
+                            Pilotlar Şampiyonası
+                        </h2>
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-vcenter table-hover">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Sıra</th>
+                                    <th>Pilot</th>
+                                    <th>Takım</th>
+                                    <th class="text-end">Puan</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="driverRows"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- TAKIMLAR -->
+
+            <div class="col-12 col-xl-5">
+
+                <section class="card points-panel">
+
+                    <div class="card-header">
+
+                        <h2 class="card-title">
+                            Takımlar Şampiyonası
+                        </h2>
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-vcenter table-hover">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Sıra</th>
+                                    <th>Takım</th>
+                                    <th class="text-end">Puan</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="teamRows"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+
+        <p class="text-secondary small mt-4">
+
+            Sezon içinde pilot değişiklikleri yaşanabildiği için
+            puan tablosundaki pilot sayısı, tanıtım sayfamızdaki
+            pilot sayısından farklı olabilir.
+
+            Bu sayfa gerçek zamanlı veri servisi değildir.
+
+        </p>
+
+    </main>
+
+
+    <!-- ORTAK FOOTER -->
+
+    <footer class="footer border-top py-4">
+
+        <div class="container-xl">
+
+            <p class="text-secondary">
+                © 2026 APEX GRID
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/js/tabler.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.1/dist/apexcharts.min.js"></script>
+
+    <script src="../assets/js/standings-data.js"></script>
+
+    <script src="../assets/js/site-layout.js"></script>
+
+
+    <script>
+
+        (function () {
+
+            const data = window.apexStandings.get();
+
+            const drivers =
+                window.apexStandings.ranked(data.drivers);
+
+            const teams =
+                window.apexStandings.ranked(data.teams);
+
+
+            function get(id) {
+
+                return document.getElementById(id);
+
+            }
+
+
+            // =====================================
+            // SON GUNCELLEME
+            // =====================================
+
+            const date = new Date(
+                data.updatedAt + "T12:00:00"
+            );
+
+            get("updatedAt").textContent =
+                Number.isNaN(date.getTime())
+                    ? data.updatedAt
+                    : date.toLocaleDateString("tr-TR");
+
+
+            get("officialDrivers").href =
+                data.sourceDrivers;
+
+            get("officialTeams").href =
+                data.sourceTeams;
+
+
+            // =====================================
+            // LIDERLER
+            // =====================================
+
+            get("driverLeader").textContent =
+                drivers[0]?.name || "—";
+
+            get("driverLeaderPoints").textContent =
+                (drivers[0]?.points ?? 0) + " puan";
+
+
+            get("teamLeader").textContent =
+                teams[0]?.name || "—";
+
+            get("teamLeaderPoints").textContent =
+                (teams[0]?.points ?? 0) + " puan";
+
+
+            // =====================================
+            // TABLO HUCRESI
+            // =====================================
+
+            function createCell(row, value, className = "") {
+
+                const cell = document.createElement("td");
+
+                cell.textContent = String(value);
+
+                cell.className = className;
+
+                row.appendChild(cell);
+
+            }
+
+
+            // =====================================
+            // PILOT PUAN TABLOSU
+            // =====================================
+
+            drivers.forEach(function (driver, index) {
+
+                const row = document.createElement("tr");
+
+                createCell(row, index + 1);
+
+                createCell(
+                    row,
+                    driver.name,
+                    "fw-semibold"
+                );
+
+                createCell(
+                    row,
+                    driver.team,
+                    "text-secondary"
+                );
+
+                createCell(
+                    row,
+                    driver.points,
+                    "points-number text-end"
+                );
+
+                get("driverRows").appendChild(row);
+
+            });
+
+
+            // =====================================
+            // TAKIM PUAN TABLOSU
+            // =====================================
+
+            teams.forEach(function (team, index) {
+
+                const row = document.createElement("tr");
+
+                createCell(row, index + 1);
+
+                createCell(
+                    row,
+                    team.name,
+                    "fw-semibold"
+                );
+
+                createCell(
+                    row,
+                    team.points,
+                    "points-number text-end"
+                );
+
+                get("teamRows").appendChild(row);
+
+            });
+
+
+            // =====================================
+            // GRAFIKLER
+            // =====================================
+
+            if (typeof ApexCharts !== "undefined") {
+
+                function createGraph(elementId, items) {
+
+                    const chart = new ApexCharts(
+                        get(elementId),
+                        {
+
+                            chart: {
+
+                                type: "bar",
+
+                                height: 390,
+
+                                toolbar: {
+                                    show: false
+                                },
+
+                                background: "transparent"
+
+                            },
+
+                            theme: {
+                                mode: "dark"
+                            },
+
+                            series: [
+
+                                {
+                                    name: "Puan",
+
+                                    data: items.map(
+                                        item => item.points
+                                    )
+                                }
+
+                            ],
+
+                            xaxis: {
+
+                                categories: items.map(
+                                    item => item.name
+                                )
+
+                            },
+
+                            plotOptions: {
+
+                                bar: {
+
+                                    horizontal: true,
+
+                                    borderRadius: 3
+
+                                }
+
+                            },
+
+                            colors: ["#e10600"],
+
+                            dataLabels: {
+                                enabled: true
+                            },
+
+                            grid: {
+                                borderColor: "#333333"
+                            },
+
+                            legend: {
+                                show: false
+                            }
+
+                        }
+                    );
+
+                    chart.render();
+
+                }
+
+
+                createGraph(
+                    "driverChart",
+                    drivers.slice(0, 10)
+                );
+
+                createGraph(
+                    "teamChart",
+                    teams
+                );
+
+
+            } else {
+
+                get("driverChart").textContent =
+                    "Grafik yüklenemedi.";
+
+                get("teamChart").textContent =
+                    "Grafik yüklenemedi.";
+
+            }
+
+        })();
+
+    </script>
+
+</body>
+</html>

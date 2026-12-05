@@ -1,0 +1,497 @@
+:root {
+    --apex-red: #e10600;
+    --apex-black: #111114;
+    --apex-gray: #1c1c21;
+    --apex-white: #f5f5f5;
+}
+body {
+    background-color: var(--apex-black);
+    color: var(--apex-white);
+    font-family: Arial, Helvetica, sans-serif;
+}
+.navbar {
+    background-color: var(--apex-gray) !important;
+    border-bottom: 2px solid var(--apex-red);
+    padding: 15px 0;
+}
+.navbar-brand {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+.navbar .nav-link {
+    color: #dddddd;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+.navbar .nav-link:hover, .navbar .nav-link.active{
+    color: var(--apex-red);
+}
+.apex-hero {
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    padding: 60px 0;
+}
+.apex-hero h1 {
+    font-size: clamp(48px, 8vw, 110px);
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+.apex-hero .lead {
+    max-width: 650px;
+    color: #bbbbbb;
+}
+.btn-danger {
+    background-color: var(--apex-red);
+    border-color: var(--apex-red);
+    font-weight: 600;
+}
+.btn-danger:hover {
+    background-color:#b80500;
+    border-color: #b80500;
+}
+footer {
+    background-color: #151518;
+    border-top: 1px solid #333333 !important;
+}
+@media (max-width: 768px) {
+    .apex-hero {
+        min-height: 350px;
+        padding: 40px 0;
+    }
+    .navbar-brand {
+        font-size: 20px;
+    }
+    .apex-hero .lead {
+        font-size: 16px;
+    }
+}
+.apex-hero .btn {
+    align-self: flex-start;
+}
+.product-slide {
+    display: flex;
+    align-items: stretch;
+    min-height: 380px;
+    background: #1b1b20;
+    color: white;
+    text-decoration: none;
+}
+.product-slide:hover {
+    color: white;
+}
+.product-slide-content {
+    width: 50%;
+    padding: 65px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.product-slide-content h3 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-top: 15px;
+}
+.product-slide-content p {
+   color: #cccccc;
+   line-height: 1.7;
+}
+.product-slide-content strong {
+    color: #ffffff;
+    font-size: 26px;
+}
+.product-link {
+    margin-top: 20px;
+    color: #ff4545;
+    font-weight: 600;
+}
+.product-slide-image {
+    width: 50%;
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(28px, 4vw, 56px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-align: center;
+    padding: 25px;
+}
+.tshirt {
+    background: linear-gradient(135deg, #3a1015, #990000);
+}
+.hoodie {
+    background: linear-gradient(135deg, #222222, #555555);
+}
+.cap {
+    background: linear-gradient(135deg, #151515, #832020);
+}
+#productSlider .carousel-control-prev, #productSlider .carousel-control-next {
+    width: 6%;
+}
+@media (max-width: 991.98px) {
+    .product-slide {
+        flex-direction: column-reverse;
+    }
+    .product-slide-content {
+        width: 100%;
+        padding: 35px 25px 65px;
+    }
+    .product-slide-content h3 {
+        font-size: 26px;
+    }
+    .product-slide-image {
+        width: 100%;
+        min-height: 220px;
+    }
+    #productSlider .carousel-control-prev, #productSlider .carousel-control-next {
+    width: 12%;
+}
+}
+@media (prefers-reduced-motion: reduce) {
+    .carousel-item {
+        transition: none;
+    }
+}
+#productSlider {
+    border-radius: 12px;
+    overflow: hidden;
+}
+.product-slide {
+    transition: background-color 0.3s ease;
+}
+.product-slide-content h3 {
+    line-height: 1.2;
+}
+.product-visual{
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+}
+.product-visual span {
+    font-size: clamp(28px, 4vw, 56px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: white;
+}
+#productFeatures li {
+    margin-bottom: 12px;
+}
+@media(max-width: 768px) {
+    .product-visual {
+        min-height: 300px;
+    }
+}
+/* DUYURULAR */
+
+.announcement-card {
+    background-color: #1c1c21;
+    border: 1px solid #333333;
+    border-radius: 12px;
+    color: #ffffff;
+    cursor: pointer;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.announcement-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--apex-red);
+    color: #ffffff;
+}
+
+.announcement-card:focus-visible {
+    outline: 2px solid var(--apex-red);
+    outline-offset: 3px;
+}
+
+.announcement-date {
+    display: block;
+    color: #ff4545;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.announcement-title {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.announcement-description {
+    display: block;
+    color: #bbbbbb;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.announcement-link {
+    display: block;
+    color: #ff4545;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .announcement-card {
+        transition: none;
+    }
+
+    .announcement-card:hover {
+        transform: none;
+    }
+}
+/* APEX GRID - YENİ YAZI LOGOSU */
+
+.apex-logo {
+    font-family: "Arial Black", Impact, sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -1.5px;
+    color: #ffffff !important;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: transform 0.2s ease;
+}
+
+.apex-logo-red {
+    color: #e10600;
+    margin-left: 5px;
+}
+
+.apex-logo:hover {
+    transform: scale(1.04);
+}
+
+@media (max-width: 576px) {
+    .apex-logo {
+        font-size: 24px;
+    }
+}
+
+/* =======================================
+   APEX GRID - YARIS PISTI GORSELLERI
+======================================= */
+
+.circuit-map {
+
+    width: 100%;
+    height: 170px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: radial-gradient(
+    circle at center,
+    #303039 0%,
+    #141418 100%
+    );
+
+    border: 1px solid #34343b;
+    border-radius: 12px;
+
+    padding: 15px;
+    margin-top: 15px;
+
+    overflow: hidden;
+
+}
+
+.circuit-map img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    filter:
+    drop-shadow(0 0 1px #ffffff)
+    drop-shadow(0 0 5px rgba(225, 6, 0, 0.7));
+
+    transition: transform 0.3s ease;
+
+}
+
+/* Farenin uzerine gelince hafif buyusun */
+
+.race-card:hover .circuit-map img {
+
+    transform: scale(1.08);
+
+}
+
+/* Gorseli bulunmayan pistler */
+
+.circuit-map--missing {
+
+    color: #555b66;
+
+    font-size: 13px;
+    text-align: center;
+
+}
+
+/* Kart gecis efekti */
+
+.race-card {
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+
+}
+
+.race-card:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 25px rgba(225, 6, 0, 0.12);
+
+}
+/* YARIŞ KARTLARI - PİSTİ İNCELE BUTONU */
+
+.race-card .btn {
+    font-size: 16px;
+    font-weight: 600;
+    padding: 10px 18px;
+}
+
+/* ÇİZİMİ OLMAYAN PİSTLERİN YAZISI */
+
+.circuit-map--missing {
+    color: #bfc3cd;
+    font-size: 15px;
+}
+
+/* SEPANG PİST ÇİZİMİ */
+
+.circuit-map img[src*="Circuit_Sepang_1999.svg"],
+.circuit-detail-map img[src*="Circuit_Sepang_1999.svg"] {
+
+    filter:
+        brightness(0)
+        invert(1)
+        drop-shadow(0 0 5px rgba(225, 6, 0, 0.7));
+
+}
+
+/* =====================================
+   APEX GRID - GELISMIS ISTATISTIKLER
+===================================== */
+
+.apex-extra-card {
+    border-top: 3px solid #e10600;
+    height: 100%;
+}
+
+.apex-extra-value {
+    font-size: 25px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+.apex-bar-item {
+    margin-bottom: 25px;
+}
+
+.apex-bar-item:last-child {
+    margin-bottom: 0;
+}
+
+.apex-bar-track {
+    width: 100%;
+    height: 13px;
+    background: #36363e;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.apex-bar-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #a50400,
+        #ff4545
+    );
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+@media (max-width: 576px) {
+    .apex-extra-value {
+        font-size: 21px;
+    }
+}
+
+/* ==========================================
+   APEX GRID - URUN FOTOGRAFLARI
+   ========================================== */
+
+/* Ana sayfa slider, urun katalogu ve urun detayi */
+.product-slide-image.tshirt,
+.product-visual.tshirt,
+.product-card-image.tshirt,
+.product-image.tshirt {
+    background-image: url("../img/products/tshirt.png") !important;
+}
+
+.product-slide-image.hoodie,
+.product-visual.hoodie,
+.product-card-image.hoodie,
+.product-image.hoodie {
+    background-image: url("../img/products/hoodie.png") !important;
+}
+
+.product-slide-image.cap,
+.product-visual.cap,
+.product-card-image.cap,
+.product-image.cap {
+    background-image: url("../img/products/cap.png") !important;
+}
+
+/* Fotograf duzeni */
+.product-slide-image.tshirt,
+.product-slide-image.hoodie,
+.product-slide-image.cap,
+.product-visual.tshirt,
+.product-visual.hoodie,
+.product-visual.cap,
+.product-card-image.tshirt,
+.product-card-image.hoodie,
+.product-card-image.cap,
+.product-image.tshirt,
+.product-image.hoodie,
+.product-image.cap {
+    background-color: #111115 !important;
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    color: transparent !important;
+    text-shadow: none !important;
+}
+
+/* Fotograf uzerindeki eski yazilari gizle */
+.product-visual.tshirt span,
+.product-visual.hoodie span,
+.product-visual.cap span {
+    visibility: hidden;
+}
+
+/* Mobil gorunum */
+@media (max-width: 768px) {
+    .product-slide-image {
+        min-height: 220px;
+    }
+}

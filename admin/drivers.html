@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pilot Yönetimi | APEX GRID Admin</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/css/tabler.min.css">
+
+    <style>
+        body {
+            background: #151515;
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .admin-sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background: #252525;
+            border-right: 1px solid #383838;
+            padding: 24px 15px;
+        }
+
+        .admin-brand {
+            display: block;
+            color: #e10600;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-decoration: none;
+            margin-bottom: 30px;
+        }
+
+        .admin-sidebar .nav-link {
+            display: block;
+            padding: 13px 0;
+            color: #ccc;
+        }
+
+        .admin-sidebar .nav-link:hover,
+        .admin-sidebar .nav-link.active {
+            color: #ff4545;
+        }
+
+        .admin-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .admin-topbar {
+            background: #252525;
+            border-bottom: 1px solid #383838;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-content {
+            padding: 30px 24px;
+        }
+
+        .admin-card {
+            border-top: 3px solid #e10600;
+        }
+
+        @media (max-width: 768px) {
+            .admin-layout {
+                flex-direction: column;
+            }
+
+            .admin-sidebar {
+                width: 100%;
+            }
+
+            .admin-sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px 20px;
+            }
+
+            .admin-content {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<!-- DEMO ADMIN OTURUM KONTROLÜ -->
+<script src="../assets/js/admin-session.js"></script>
+<body>
+
+<div class="admin-layout">
+
+    <!-- SOL MENÜ -->
+
+    <aside class="admin-sidebar">
+
+        <a class="admin-brand" href="index.html">
+            APEX GRID
+        </a>
+
+        <nav aria-label="Yönetim menüsü">
+
+            <a class="nav-link" href="index.html">
+                Dashboard
+            </a>
+
+            <a class="nav-link" href="products.html">
+                Ürün Yönetimi
+            </a>
+
+            <a class="nav-link" href="announcements.html">
+                Duyuru Yönetimi
+            </a>
+
+            <a class="nav-link" href="messages.html">
+                Gelen Mesajlar
+            </a>
+
+            <a class="nav-link active"
+               aria-current="page"
+               href="drivers.html">
+                Pilot Yönetimi
+            </a>
+
+            <hr>
+
+            <a class="nav-link" href="../index.html">
+                ← Kullanıcı Sitesine Dön
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- SAĞ ALAN -->
+
+    <div class="admin-main">
+
+        <header class="admin-topbar">
+            <strong>APEX GRID Yönetim Paneli</strong>
+            <span class="badge bg-red-lt">DEMO ADMIN</span>
+        </header>
+
+        <main class="admin-content">
+
+            <p class="text-danger fw-bold">
+                APEX GRID / FORMULA 1 YÖNETİMİ
+            </p>
+
+            <h1>Pilot Yönetimi</h1>
+
+            <p class="text-secondary mb-4">
+                Formula 1 pilotlarını ekleyin, düzenleyin
+                veya silin. Değişiklikler kullanıcı sitesindeki
+                Pilotlar sayfasına yansır.
+            </p>
+
+            <!-- SAYAÇLAR -->
+
+            <div class="row row-cards mb-4">
+
+                <div class="col-12 col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+
+                            <div class="text-secondary">
+                                Toplam Pilot
+                            </div>
+
+                            <div class="h1 mb-0" id="pilotCount">
+                                22
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+
+                            <div class="text-secondary">
+                                Takım Sayısı
+                            </div>
+
+                            <div class="h1 mb-0" id="teamCount">
+                                11
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- PİLOT FORMU -->
+
+            <section class="card admin-card mb-4">
+
+                <div class="card-header">
+                    <h2 class="card-title" id="formTitle">
+                        Yeni Pilot Ekle
+                    </h2>
+                </div>
+
+                <div class="card-body">
+
+                    <form id="pilotForm">
+
+                        <div class="row g-3">
+
+                            <div class="col-12 col-md-6">
+
+                                <label for="pilotName"
+                                       class="form-label">
+                                    Pilot Adı Soyadı
+                                </label>
+
+                                <input
+                                    id="pilotName"
+                                    class="form-control"
+                                    placeholder="Örn. Test Pilot"
+                                    maxlength="100"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="col-12 col-md-6">
+
+                                <label for="pilotCountry"
+                                       class="form-label">
+                                    Ülke
+                                </label>
+
+                                <input
+                                    id="pilotCountry"
+                                    class="form-control"
+                                    placeholder="Örn. Türkiye"
+                                    maxlength="100"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="col-12 col-md-6">
+
+                                <label for="pilotTeam"
+                                       class="form-label">
+                                    Takım
+                                </label>
+
+                                <select
+                                    id="pilotTeam"
+                                    class="form-select"
+                                    required>
+                                    <option value="">
+                                        Takım seçiniz
+                                    </option>
+                                </select>
+
+                            </div>
+
+                            <div class="col-12 col-md-6">
+
+                                <label for="pilotNumber"
+                                       class="form-label">
+                                    Pilot Numarası
+                                </label>
+
+                                <input
+                                    id="pilotNumber"
+                                    type="number"
+                                    min="1"
+                                    max="99"
+                                    class="form-control"
+                                    placeholder="İsteğe bağlı"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <div class="mt-4 d-flex flex-wrap gap-2">
+
+                            <button type="submit"
+                                    id="savePilotButton"
+                                    class="btn btn-danger">
+                                Pilotu Kaydet
+                            </button>
+
+                            <button type="button"
+                                    id="cancelEditButton"
+                                    class="btn btn-outline-secondary"
+                                    hidden>
+                                Düzenlemeyi İptal Et
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+            <!-- PİLOT TABLOSU -->
+
+            <section class="card admin-card">
+
+                <div class="card-header">
+                    <h2 class="card-title">
+                        Kayıtlı Pilotlar
+                    </h2>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table table-vcenter card-table">
+
+                        <thead>
+                            <tr>
+                                <th>Pilot</th>
+                                <th>Takım</th>
+                                <th>Ülke</th>
+                                <th>Numara</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="pilotsTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <div class="alert alert-info mt-4">
+                Bu ekran eğitim amaçlıdır. Değişiklikler
+                aynı tarayıcının localStorage alanına kaydedilir.
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/js/tabler.min.js"></script>
+
+<script src="../assets/js/drivers-data.js"></script>
+
+<script>
+
+    let teams = window.apexGetTeams();
+
+    let editing = null;
+
+    const pilotForm = document.getElementById("pilotForm");
+    const pilotName = document.getElementById("pilotName");
+    const pilotCountry = document.getElementById("pilotCountry");
+    const pilotTeam = document.getElementById("pilotTeam");
+    const pilotNumber = document.getElementById("pilotNumber");
+
+    const pilotsTable = document.getElementById("pilotsTable");
+
+    const savePilotButton =
+        document.getElementById("savePilotButton");
+
+    const cancelEditButton =
+        document.getElementById("cancelEditButton");
+
+    const formTitle =
+        document.getElementById("formTitle");
+
+
+    // TAKIM SEÇENEKLERİNİ HAZIRLA
+
+    teams.forEach(function(team, index) {
+
+        const option = document.createElement("option");
+
+        option.value = String(index);
+        option.textContent = team.name;
+
+        pilotTeam.appendChild(option);
+
+    });
+
+
+    // VERİLERİ KAYDET
+
+    function saveTeams(nextTeams) {
+
+        try {
+
+            localStorage.setItem(
+                "apexTeams",
+                JSON.stringify(nextTeams)
+            );
+
+            teams = nextTeams;
+
+            return true;
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert("Pilot bilgileri kaydedilemedi.");
+
+            return false;
+
+        }
+
+    }
+
+
+    // FORMU TEMİZLE
+
+    function resetForm() {
+
+        pilotForm.reset();
+
+        editing = null;
+
+        formTitle.textContent = "Yeni Pilot Ekle";
+
+        savePilotButton.textContent = "Pilotu Kaydet";
+
+        cancelEditButton.hidden = true;
+
+    }
+
+
+    // TABLOYU OLUŞTUR
+
+    function renderPilots() {
+
+        pilotsTable.replaceChildren();
+
+        const total = teams.reduce(
+            (sum, team) => sum + team.drivers.length,
+            0
+        );
+
+        document.getElementById("pilotCount")
+            .textContent = total;
+
+        document.getElementById("teamCount")
+            .textContent = teams.length;
+
+
+        teams.forEach(function(team, teamIndex) {
+
+            team.drivers.forEach(function(driver, driverIndex) {
+
+                const row = document.createElement("tr");
+
+                function addCell(value) {
+
+                    const cell = document.createElement("td");
+
+                    cell.textContent = String(value ?? "");
+
+                    row.appendChild(cell);
+
+                    return cell;
+
+                }
+
+                addCell(driver[0]);
+                addCell(team.name);
+                addCell(driver[1]);
+                addCell(driver[2] ? "#" + driver[2] : "—");
+
+
+                // İŞLEM BUTONLARI
+
+                const actionsCell =
+                    document.createElement("td");
+
+                const actions =
+                    document.createElement("div");
+
+                actions.className =
+                    "d-flex flex-wrap gap-2";
+
+
+                // DÜZENLE
+
+                const editButton =
+                    document.createElement("button");
+
+                editButton.type = "button";
+
+                editButton.className =
+                    "btn btn-outline-warning btn-sm";
+
+                editButton.textContent = "Düzenle";
+
+                editButton.addEventListener("click", function() {
+
+                    editing = {
+                        teamIndex: teamIndex,
+                        driverIndex: driverIndex
+                    };
+
+                    pilotName.value = driver[0];
+                    pilotCountry.value = driver[1];
+                    pilotTeam.value = String(teamIndex);
+                    pilotNumber.value = driver[2] || "";
+
+                    formTitle.textContent = "Pilotu Düzenle";
+
+                    savePilotButton.textContent =
+                        "Değişiklikleri Kaydet";
+
+                    cancelEditButton.hidden = false;
+
+                    pilotForm.scrollIntoView({
+                        behavior: "smooth",
+                        block: "center"
+                    });
+
+                });
+
+
+                // SİL
+
+                const deleteButton =
+                    document.createElement("button");
+
+                deleteButton.type = "button";
+
+                deleteButton.className =
+                    "btn btn-outline-danger btn-sm";
+
+                deleteButton.textContent = "Sil";
+
+                deleteButton.addEventListener("click", function() {
+
+                    if (!confirm(
+                        driver[0] + " adlı pilot silinsin mi?"
+                    )) {
+                        return;
+                    }
+
+                    const nextTeams =
+                        JSON.parse(JSON.stringify(teams));
+
+                    nextTeams[teamIndex].drivers.splice(
+                        driverIndex,
+                        1
+                    );
+
+                    if (saveTeams(nextTeams)) {
+
+                        resetForm();
+                        renderPilots();
+
+                    }
+
+                });
+
+
+                actions.appendChild(editButton);
+                actions.appendChild(deleteButton);
+
+                actionsCell.appendChild(actions);
+
+                row.appendChild(actionsCell);
+
+                pilotsTable.appendChild(row);
+
+            });
+
+        });
+
+
+        if (total === 0) {
+
+            const row = document.createElement("tr");
+
+            const cell = document.createElement("td");
+
+            cell.colSpan = 5;
+
+            cell.className =
+                "text-center text-secondary py-4";
+
+            cell.textContent = "Kayıtlı pilot bulunamadı.";
+
+            row.appendChild(cell);
+            pilotsTable.appendChild(row);
+
+        }
+
+    }
+
+
+    // PİLOT EKLE VEYA DÜZENLE
+
+    pilotForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name = pilotName.value.trim();
+        const country = pilotCountry.value.trim();
+        const teamIndex = Number(pilotTeam.value);
+        const number = pilotNumber.value.trim();
+
+        if (!name || !country || pilotTeam.value === "") {
+            alert("Zorunlu alanları doldurun.");
+            return;
+        }
+
+        if (!teams[teamIndex]) {
+            alert("Geçerli bir takım seçin.");
+            return;
+        }
+
+        const nextTeams =
+            JSON.parse(JSON.stringify(teams));
+
+        // Düzenleme yapılıyorsa eski kaydı kaldır
+        if (editing !== null) {
+
+            nextTeams[editing.teamIndex].drivers.splice(
+                editing.driverIndex,
+                1
+            );
+
+        }
+
+        // Yeni veya güncellenen kaydı ekle
+        nextTeams[teamIndex].drivers.push([
+            name,
+            country,
+            number
+        ]);
+
+        if (saveTeams(nextTeams)) {
+
+            resetForm();
+            renderPilots();
+
+        }
+
+    });
+
+
+    cancelEditButton.addEventListener("click", resetForm);
+
+
+    // SAYFA AÇILINCA
+
+    renderPilots();
+
+</script>
+<script src="../assets/js/admin-menu.js"></script>
+</body>
+</html>

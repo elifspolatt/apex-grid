@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Kullanıcı Girişi | APEX GRID</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/css/tabler.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/style.css"
+    >
+
+    <style>
+
+        .auth-container {
+            max-width: 520px;
+            margin: 60px auto;
+        }
+
+        .auth-card {
+            border-top: 4px solid #e10600;
+        }
+
+        .auth-title {
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .auth-switch {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .auth-switch button {
+            flex: 1;
+        }
+
+        .auth-note {
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="page">
+
+    <header class="navbar navbar-dark bg-dark">
+
+        <div class="container-xl">
+
+            <a class="navbar-brand" href="../index.html">
+                APEX GRID
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="container-xl">
+
+        <div class="auth-container">
+
+            <div class="text-center mb-4">
+
+                <p class="text-danger fw-bold">
+                    APEX GRID / USER ACCOUNT
+                </p>
+
+                <h1 class="auth-title">
+                    Kullanıcı Hesabı
+                </h1>
+
+                <p class="text-secondary">
+                    Demo hesabınla giriş yap veya yeni hesap oluştur.
+                </p>
+
+            </div>
+
+
+            <div class="card auth-card">
+
+                <div class="card-body p-4">
+
+
+                    <!-- GIRIS / UYELIK SECIMI -->
+
+                    <div class="auth-switch">
+
+                        <button
+                            type="button"
+                            id="showLogin"
+                            class="btn btn-danger">
+
+                            Giriş Yap
+
+                        </button>
+
+                        <button
+                            type="button"
+                            id="showRegister"
+                            class="btn btn-outline-danger">
+
+                            Üye Ol
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- UYARI ALANI -->
+
+                    <div
+                        id="authMessage"
+                        aria-live="polite">
+                    </div>
+
+
+                    <!-- GIRIS FORMU -->
+
+                    <form id="loginForm">
+
+                        <h2 class="h3 mb-4">
+                            Hesabına Giriş Yap
+                        </h2>
+
+
+                        <div class="mb-4">
+
+                            <label
+                                for="loginEmail"
+                                class="form-label">
+
+                                E-posta
+
+                            </label>
+
+                            <input
+                                type="email"
+                                id="loginEmail"
+                                class="form-control"
+                                placeholder="ornek@apexgrid.example"
+                                required
+                            >
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="btn btn-danger w-100">
+
+                            Giriş Yap →
+
+                        </button>
+
+                    </form>
+
+
+                    <!-- UYELIK FORMU -->
+
+                    <form
+                        id="registerForm"
+                        class="d-none">
+
+                        <h2 class="h3 mb-4">
+                            Yeni Demo Hesap Oluştur
+                        </h2>
+
+
+                        <div class="mb-3">
+
+                            <label
+                                for="registerName"
+                                class="form-label">
+
+                                Ad Soyad
+
+                            </label>
+
+                            <input
+                                type="text"
+                                id="registerName"
+                                class="form-control"
+                                placeholder="Adınız Soyadınız"
+                                minlength="2"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="mb-4">
+
+                            <label
+                                for="registerEmail"
+                                class="form-label">
+
+                                E-posta
+
+                            </label>
+
+                            <input
+                                type="email"
+                                id="registerEmail"
+                                class="form-control"
+                                placeholder="ornek@apexgrid.example"
+                                required
+                            >
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="btn btn-danger w-100">
+
+                            Demo Hesap Oluştur →
+
+                        </button>
+
+                    </form>
+
+
+                    <hr class="my-4">
+
+
+                    <p class="text-secondary auth-note mb-3">
+
+                        Bu sayfa eğitim amaçlı demo kullanıcı
+                        sistemi içerir. Gerçek kimlik doğrulama
+                        yapılmaz. Gerçek şifre veya hassas
+                        kişisel bilgi kullanmayın.
+
+                    </p>
+
+
+                    <a
+                        href="../index.html"
+                        class="btn btn-outline-secondary w-100">
+
+                        ← Ana Sayfaya Dön
+
+                    </a>
+
+
+                    <a
+                        href="login.html"
+                        class="d-block text-center mt-3 text-secondary">
+
+                        Yönetici Paneli →
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer border-top py-4">
+
+        <div class="container-xl">
+
+            <p class="text-secondary mb-0">
+                © 2026 APEX GRID
+            </p>
+
+        </div>
+
+    </footer>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/js/tabler.min.js"></script>
+
+<script src="../assets/js/user-auth.js"></script>
+
+<script src="../assets/js/site-layout.js"></script>
+
+
+<script>
+
+    const loginForm =
+        document.getElementById("loginForm");
+
+    const registerForm =
+        document.getElementById("registerForm");
+
+    const showLogin =
+        document.getElementById("showLogin");
+
+    const showRegister =
+        document.getElementById("showRegister");
+
+    const authMessage =
+        document.getElementById("authMessage");
+
+
+    // =====================================
+    // MESAJ GOSTER
+    // =====================================
+
+    function showMessage(text, success) {
+
+        authMessage.className =
+            "alert " +
+            (success ? "alert-success" : "alert-danger");
+
+        authMessage.textContent = text;
+
+    }
+
+
+    // =====================================
+    // GIRIS FORMUNU GOSTER
+    // =====================================
+
+    showLogin.addEventListener("click", function () {
+
+        loginForm.classList.remove("d-none");
+
+        registerForm.classList.add("d-none");
+
+        showLogin.className = "btn btn-danger";
+
+        showRegister.className =
+            "btn btn-outline-danger";
+
+        authMessage.className = "";
+
+        authMessage.textContent = "";
+
+    });
+
+
+    // =====================================
+    // UYELIK FORMUNU GOSTER
+    // =====================================
+
+    showRegister.addEventListener("click", function () {
+
+        registerForm.classList.remove("d-none");
+
+        loginForm.classList.add("d-none");
+
+        showRegister.className = "btn btn-danger";
+
+        showLogin.className =
+            "btn btn-outline-danger";
+
+        authMessage.className = "";
+
+        authMessage.textContent = "";
+
+    });
+
+
+    // =====================================
+    // GIRIS YAP
+    // =====================================
+
+    loginForm.addEventListener(
+        "submit",
+        function (event) {
+
+            event.preventDefault();
+
+            try {
+
+                const email =
+                    document.getElementById(
+                        "loginEmail"
+                    ).value;
+
+                window.apexUserAuth.login(email);
+
+                window.location.href = "my-orders.html";
+
+            } catch (error) {
+
+                showMessage(error.message, false);
+
+            }
+
+        }
+    );
+
+
+    // =====================================
+    // UYE OL
+    // =====================================
+
+    registerForm.addEventListener(
+        "submit",
+        function (event) {
+
+            event.preventDefault();
+
+            try {
+
+                const name =
+                    document.getElementById(
+                        "registerName"
+                    ).value;
+
+                const email =
+                    document.getElementById(
+                        "registerEmail"
+                    ).value;
+
+                window.apexUserAuth.register(
+                    name,
+                    email
+                );
+
+                window.location.href = "my-orders.html";
+
+            } catch (error) {
+
+                showMessage(error.message, false);
+
+            }
+
+        }
+    );
+
+
+    // =====================================
+    // ZATEN GIRIS YAPILDIYSA
+    // =====================================
+
+    const currentUser =
+        window.apexUserAuth.getCurrentUser();
+
+    if (currentUser) {
+
+        window.location.replace("my-orders.html");
+
+    }
+
+</script>
+
+</body>
+</html>

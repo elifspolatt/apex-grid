@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Siparişlerim | APEX GRID</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/css/tabler.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/style.css"
+    >
+
+    <style>
+
+        .account-card {
+            border-top: 3px solid #e10600;
+        }
+
+        .order-card {
+            border-left: 3px solid #e10600;
+            margin-bottom: 15px;
+        }
+
+        .order-total {
+            color: #ff4545;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="page">
+
+    <header class="navbar navbar-dark bg-dark">
+
+        <div class="container-xl">
+
+            <a class="navbar-brand" href="../index.html">
+                APEX GRID
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="container-xl py-5">
+
+        <p class="text-danger fw-bold">
+            APEX GRID / MY ACCOUNT
+        </p>
+
+        <h1 class="display-5 fw-bold mb-4">
+            Hesabım
+        </h1>
+
+
+        <!-- KULLANICI BILGILERI -->
+
+        <section class="card account-card mb-4">
+
+            <div class="card-body">
+
+                <div class="d-flex flex-wrap
+                            justify-content-between
+                            align-items-center gap-3">
+
+                    <div>
+
+                        <h2
+                            id="accountName"
+                            class="h2 mb-2">
+                        </h2>
+
+                        <p
+                            id="accountEmail"
+                            class="text-secondary mb-0">
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        id="logoutButton"
+                        class="btn btn-outline-danger">
+
+                        Çıkış Yap
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SIPARISLER -->
+
+        <div class="d-flex flex-wrap
+                    justify-content-between
+                    align-items-center gap-3 mb-4">
+
+            <div>
+
+                <h2 class="h2 mb-1">
+                    Siparişlerim
+                </h2>
+
+                <p class="text-secondary mb-0">
+
+                    Demo sipariş geçmişinizi görüntüleyin.
+
+                </p>
+
+            </div>
+
+            <a
+                href="products.html"
+                class="btn btn-danger">
+
+                Alışverişe Devam Et →
+
+            </a>
+
+        </div>
+
+
+        <div id="ordersContainer"></div>
+
+
+        <div class="alert alert-info mt-4">
+
+            Bu sayfa demo siparişlerini gösterir.
+            Gerçek ödeme veya gönderim yapılmaz.
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer border-top py-4">
+
+        <div class="container-xl">
+
+            <p class="text-secondary mb-0">
+                © 2026 APEX GRID
+            </p>
+
+        </div>
+
+    </footer>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/js/tabler.min.js"></script>
+
+<script src="../assets/js/user-auth.js"></script>
+
+<script src="../assets/js/orders.js"></script>
+
+<script src="../assets/js/site-layout.js"></script>
+
+
+<script>
+
+    (function () {
+
+        const auth = window.apexUserAuth;
+
+        const user = auth.getCurrentUser();
+
+
+        // =====================================
+        // GIRIS KONTROLU
+        // =====================================
+
+        if (!user) {
+
+            window.location.replace("user-login.html");
+
+            return;
+
+        }
+
+
+        // =====================================
+        // HESAP BILGILERI
+        // =====================================
+
+        document.getElementById("accountName")
+            .textContent = user.name;
+
+        document.getElementById("accountEmail")
+            .textContent = user.email;
+
+
+        // =====================================
+        // CIKIS YAP
+        // =====================================
+
+        document.getElementById("logoutButton")
+            .addEventListener("click", function () {
+
+                auth.logout();
+
+                window.location.replace(
+                    "user-login.html"
+                );
+
+            });
+
+
+        // =====================================
+        // SIPARISLERI OKU
+        // =====================================
+
+        let allOrders = [];
+
+        try {
+
+            if (
+                window.apexOrders &&
+                typeof window.apexOrders.getOrders === "function"
+            ) {
+
+                allOrders = window.apexOrders.getOrders();
+
+            }
+
+        } catch (error) {
+
+            console.error(
+                "Siparişler okunamadı:",
+                error
+            );
+
+        }
+
+        if (!Array.isArray(allOrders)) {
+
+            allOrders = [];
+
+        }
+
+
+        // =====================================
+        // YALNIZCA ESLESEN SIPARISLER
+        // =====================================
+
+        const myOrders = allOrders.filter(
+            function (order) {
+
+                const email =
+                    order.customerEmail ||
+                    order.userEmail ||
+                    order.customer?.email ||
+                    order.user?.email ||
+                    order.email ||
+                    "";
+
+                return String(email)
+                    .trim()
+                    .toLowerCase() === user.email;
+
+            }
+        );
+
+
+        // =====================================
+        // SIPARIS ALANI
+        // =====================================
+
+        const container =
+            document.getElementById(
+                "ordersContainer"
+            );
+
+
+        if (myOrders.length === 0) {
+
+            const message =
+                document.createElement("div");
+
+            message.className = "card account-card";
+
+            const body =
+                document.createElement("div");
+
+            body.className = "card-body py-5 text-center";
+
+            const heading =
+                document.createElement("h3");
+
+            heading.textContent =
+                "Henüz siparişiniz bulunmuyor.";
+
+            const description =
+                document.createElement("p");
+
+            description.className =
+                "text-secondary mb-0";
+
+            description.textContent =
+                "Bu demo hesaba bağlı bir sipariş bulunamadı.";
+
+            body.appendChild(heading);
+
+            body.appendChild(description);
+
+            message.appendChild(body);
+
+            container.appendChild(message);
+
+            return;
+
+        }
+
+
+        // =====================================
+        // SIPARIS KARTLARI
+        // =====================================
+
+        myOrders.forEach(function (order, index) {
+
+            const card =
+                document.createElement("article");
+
+            card.className = "card order-card";
+
+
+            const body =
+                document.createElement("div");
+
+            body.className = "card-body";
+
+
+            const heading =
+                document.createElement("h3");
+
+            heading.className = "h3";
+
+            heading.textContent =
+                "Sipariş #" +
+                (order.id || index + 1);
+
+
+            const status =
+                document.createElement("p");
+
+            status.className = "mb-2";
+
+            status.textContent =
+                "Durum: " +
+                (order.status || "Yeni");
+
+
+            const orderDate =
+                document.createElement("p");
+
+            orderDate.className =
+                "text-secondary mb-2";
+
+            orderDate.textContent =
+                "Tarih: " +
+                (
+                    order.createdAt ||
+                    order.date ||
+                    order.orderDate ||
+                    "Belirtilmedi"
+                );
+
+
+            const total =
+                document.createElement("p");
+
+            total.className = "order-total mb-0";
+
+            const totalValue = Number(
+                order.total ??
+                order.totalPrice ??
+                order.amount ??
+                0
+            );
+
+            total.textContent =
+                "Toplam: " +
+                (
+                    Number.isFinite(totalValue)
+                        ? totalValue.toLocaleString(
+                            "tr-TR",
+                            {
+                                style: "currency",
+                                currency: "TRY"
+                            }
+                        )
+                        : "Belirtilmedi"
+                );
+
+
+            body.appendChild(heading);
+
+            body.appendChild(status);
+
+            body.appendChild(orderDate);
+
+            body.appendChild(total);
+
+
+            // SIPARIS URUNLERI
+
+            if (Array.isArray(order.items)) {
+
+                const list =
+                    document.createElement("ul");
+
+                list.className =
+                    "text-secondary mt-3 mb-0";
+
+                order.items.forEach(function (item) {
+
+                    const li =
+                        document.createElement("li");
+
+                    li.textContent =
+                        (item.name ||
+                         item.title ||
+                         item.productName ||
+                         "Ürün") +
+                        " × " +
+                        (item.quantity || 1);
+
+                    list.appendChild(li);
+
+                });
+
+                body.appendChild(list);
+
+            }
+
+
+            card.appendChild(body);
+
+            container.appendChild(card);
+
+        });
+
+    })();
+
+</script>
+
+</body>
+</html>

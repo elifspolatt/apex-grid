@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Yönetim Paneli | APEX GRID</title>
+
+    <!-- TABLER -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/css/tabler.min.css">
+
+    <style>
+        .admin-logo {
+            color: #e10600;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .admin-logo:hover {
+            color: #ff4545;
+        }
+
+        .admin-stat-card {
+            border-top: 3px solid #e10600;
+        }
+
+        .admin-heading {
+            color: #e10600;
+            font-weight: 700;
+        }
+    </style>
+    <!-- DEMO ADMIN OTURUM KONTROLÜ -->
+<script src="../assets/js/admin-session.js"></script>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- TABLER SOL MENU -->
+    <aside class="navbar navbar-vertical navbar-expand-lg"
+           data-bs-theme="dark">
+
+        <div class="container-fluid">
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#adminMenu"
+                    aria-controls="adminMenu"
+                    aria-expanded="false"
+                    aria-label="Yönetim menüsünü aç">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <h1 class="navbar-brand">
+                <a href="index.html" class="admin-logo">
+                    APEX GRID
+                </a>
+            </h1>
+
+            <nav class="collapse navbar-collapse"
+                 id="adminMenu"
+                 aria-label="Yönetim menüsü">
+
+                <ul class="navbar-nav pt-lg-3">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">
+                            Ürün Yönetimi
+                        </a>
+
+                        <a class="nav-link" href="orders.html">
+                            Sipariş Yönetimi
+                        </a>    
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="announcements.html">
+                            Duyuru Yönetimi
+                        </a>
+                        <a class="nav-link" href="drivers.html">
+                            Pilot Yönetimi
+                        </a>
+                        <a class="nav-link" href="calendar.html">
+                            Yarış Takvimi Yönetimi
+                        </a>
+                        <a class="nav-link" href="corporate.html">
+                            Kurumsal İçerikler
+                        </a>
+                        <a class="nav-link" href="messages.html">
+                            Gelen Mesajlar
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <span class="nav-link text-secondary">
+                            Formula 1 Yönetimi
+                        </span>
+                    </li>
+
+                    <li class="nav-item">
+                        <span class="nav-link text-secondary">
+                            Kurumsal İçerikler
+                        </span>
+                    </li>
+
+                    <li class="nav-item">
+                        <span class="nav-link text-secondary">
+                            Site Ayarları
+                        </span>
+                    </li>
+
+                    <li class="nav-item mt-4">
+                        <a class="nav-link" href="../index.html">
+                            ← Kullanıcı Sitesine Dön
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+    </aside>
+
+
+    <!-- TABLER ANA SAYFA -->
+    <div class="page-wrapper">
+
+        <!-- UST MENU -->
+        <header class="navbar navbar-expand-md d-print-none">
+
+            <div class="container-xl">
+
+                <span class="fw-bold">
+                    APEX GRID Yönetim Paneli
+                </span>
+
+                <span class="badge bg-red-lt ms-auto">
+                    DEMO ADMIN
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- SAYFA BASLIGI -->
+        <div class="page-header d-print-none">
+
+            <div class="container-xl">
+
+                <p class="admin-heading mb-2">
+                    APEX GRID / YÖNETİM
+                </p>
+
+                <h2 class="page-title">
+                    Dashboard
+                </h2>
+
+                <p class="text-secondary mt-3">
+                    Web sitesinin örnek içeriklerini ve
+                    istatistiklerini görüntüleyin.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- DASHBOARD ICERIGI -->
+        <main class="page-body">
+
+            <div class="container-xl">
+
+                <!-- ISTATISTIK KARTLARI -->
+                <div class="row row-cards mb-4">
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+
+                        <div class="card admin-stat-card">
+
+                            <div class="card-body">
+
+                                <div class="text-secondary">
+                                    Ürünler
+                                </div>
+
+                                <div class="h1 mt-2" id="statProducts">
+                                    3
+                                </div>
+
+                                <div class="text-secondary">
+                                    Katalog ürünü
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+
+                        <div class="card admin-stat-card">
+
+                            <div class="card-body">
+
+                                <div class="text-secondary">
+                                    Duyurular
+                                </div>
+
+                                <div class="h1 mt-2" id="statAnnouncements">
+                                    5
+                                </div>
+
+                                <div class="text-secondary">
+                                    Yayınlanan duyuru
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+
+                        <div class="card admin-stat-card">
+
+                            <div class="card-body">
+
+                                <div class="text-secondary">
+                                    Formula 1 Pilotları
+                                </div>
+
+                                <div class="h1 mt-2" id="statDrivers">
+                                    22
+                                </div>
+
+                                <div class="text-secondary">
+                                    2026 pilot listesi
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+
+                        <div class="card admin-stat-card">
+
+                            <div class="card-body">
+
+                                <div class="text-secondary">
+                                    Yarış Takvimleri
+                                </div>
+
+                                <div class="h1 mt-2" id="statSeasons">
+                                    2
+                                </div>
+
+                                <div class="text-secondary">
+                                    2026 ve 2027
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- YENİ DASHBOARD İSTATİSTİKLERİ -->
+
+                <div class="row row-cards mb-4">
+
+                    <!-- TOPLAM YARIŞ -->
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+
+                        <div class="card admin-stat-card">
+
+                            <div class="card-body">
+
+                                <div class="text-secondary">
+                                    Toplam Yarış
+                                </div>
+
+                                <div
+                                    class="h1 mt-2"
+                                    id="statRaces">
+                                    0
+                                </div>
+
+                                <div class="text-secondary">
+                                    2026 ve 2027 yarışları
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TOPLAM SİPARİŞ -->
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+
+                        <div class="card admin-stat-card">
+
+                            <div class="card-body">
+
+                                <div class="text-secondary">
+                                    Toplam Sipariş
+                                </div>
+
+                                <div
+                                    class="h1 mt-2"
+                                    id="statOrders">
+                                    0
+                                </div>
+
+                                <div class="text-secondary">
+                                    Oluşturulan siparişler
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- YENİ SİPARİŞLER -->
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+
+                        <div class="card admin-stat-card">
+
+                            <div class="card-body">
+
+                                <div class="text-secondary">
+                                    Yeni Siparişler
+                                </div>
+
+                                <div
+                                    class="h1 mt-2 text-warning"
+                                    id="statNewOrders">
+                                    0
+                                </div>
+
+                                <div class="text-secondary">
+                                    İşlem bekleyen siparişler
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- GELEN MESAJLAR -->
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+
+                        <div class="card admin-stat-card">
+
+                            <div class="card-body">
+
+                                <div class="text-secondary">
+                                    Gelen Mesajlar
+                                </div>
+
+                                <div
+                                    class="h1 mt-2"
+                                    id="statMessages">
+                                    0
+                                </div>
+
+                                <div class="text-secondary">
+                                    İletişim formu mesajları
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                
+                <!-- GRAFIK VE TABLO -->
+                <div class="row row-cards">
+
+                    <!-- GRAFIK -->
+                    <div class="col-12 col-lg-7">
+
+                        <section class="card h-100">
+
+                            <div class="card-header">
+
+                                <h3 class="card-title">
+                                    APEX GRID İçerik Dağılımı
+                                </h3>
+
+                            </div>
+
+                            <div class="card-body">
+
+                                <div id="adminChart"></div>
+
+                                <p class="text-secondary small mt-3 mb-0">
+                                    Grafik, sitede hazırlanan örnek
+                                    içeriklerin sayılarını göstermektedir.
+                                </p>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+
+                    <!-- URUN TABLOSU -->
+                    <div class="col-12 col-lg-5">
+
+                        <section class="card h-100">
+
+                            <div class="card-header">
+
+                                <h3 class="card-title">
+                                    Katalog Ürünleri
+                                </h3>
+
+                            </div>
+
+                            <div class="table-responsive">
+
+                                <table class="table table-vcenter card-table">
+
+                                    <thead>
+                                        <tr>
+                                            <th>Ürün</th>
+                                            <th>Fiyat</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+
+                                        <tr>
+                                            <td>APEX Racing T-Shirt</td>
+                                            <td>649 TL</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>APEX Motorsport Hoodie</td>
+                                            <td>1.299 TL</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>APEX Racing Cap</td>
+                                            <td>399 TL</td>
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                </div>
+
+
+                <!-- YONETIM BILGISI -->
+                <div class="alert alert-info mt-4">
+
+                    Bu panel, TBL303 Web Tasarımı dersi
+                    için hazırlanmış örnek bir yönetim arayüzüdür.
+
+                    Gerçek bir sunucu veya veritabanına bağlı değildir.
+
+                </div>
+
+            </div>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="footer footer-transparent d-print-none">
+
+            <div class="container-xl">
+
+                <p class="text-secondary mb-0">
+                    © 2026 APEX GRID |
+                    Eğitim Amaçlı Yönetim Paneli
+                </p>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+</div>
+
+
+<!-- TABLER JAVASCRIPT -->
+
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/js/tabler.min.js"></script>
+
+
+<!-- ÜRÜN VERİLERİ -->
+
+<script src="../assets/js/catalog.js"></script>
+
+
+<!-- PİLOT VERİLERİ -->
+
+<script src="../assets/js/drivers-data.js"></script>
+
+
+<!-- YARIŞ TAKVİMİ VERİLERİ -->
+
+<script src="../assets/js/calendar-data.js"></script>
+
+
+<!-- SİPARİŞ VERİLERİ -->
+
+<script src="../assets/js/orders.js"></script>
+
+
+<!-- APEXCHARTS -->
+
+<script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.1/dist/apexcharts.min.js"></script>
+
+
+<!-- DİNAMİK DASHBOARD -->
+
+<script src="../assets/js/admin-dashboard.js"></script>
+<script src="../assets/js/admin-menu.js"></script>
+</body>
+</html>

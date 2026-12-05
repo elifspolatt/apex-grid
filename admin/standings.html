@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Şampiyona Puan Yönetimi | APEX GRID</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/css/tabler.min.css">
+
+    <style>
+
+        body {
+            background: #151515;
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .admin-sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background: #252525;
+            padding: 24px 15px;
+            border-right: 1px solid #383838;
+        }
+
+        .admin-brand {
+            color: #e10600;
+            font-size: 23px;
+            font-weight: 800;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 24px;
+        }
+
+        .admin-sidebar .nav-link {
+            display: block;
+            padding: 12px 0;
+            color: #dddddd;
+        }
+
+        .admin-sidebar .nav-link.active {
+            color: #ff4545;
+        }
+
+        .admin-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .admin-topbar {
+            padding: 18px 24px;
+            background: #252525;
+            border-bottom: 1px solid #383838;
+        }
+
+        .admin-content {
+            padding: 30px 24px;
+        }
+
+        .points-card {
+            border-top: 3px solid #e10600;
+        }
+
+        .points-input {
+            width: 95px;
+        }
+
+        @media (max-width: 768px) {
+
+            .admin-layout {
+                flex-direction: column;
+            }
+
+            .admin-sidebar {
+                width: 100%;
+            }
+
+            .admin-sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .admin-content {
+                padding: 20px 15px;
+            }
+
+        }
+
+    </style>
+
+    <!-- DEMO ADMIN OTURUMU -->
+
+    <script src="../assets/js/admin-session.js"></script>
+
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SOL MENU -->
+
+    <aside class="admin-sidebar">
+
+        <a class="admin-brand" href="index.html">
+            APEX GRID
+        </a>
+
+        <nav aria-label="Yönetim menüsü">
+
+            <a class="nav-link" href="index.html">
+                Dashboard
+            </a>
+
+            <a class="nav-link active" href="standings.html">
+                Şampiyona Puanları
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- ANA ALAN -->
+
+    <div class="admin-main">
+
+        <header class="admin-topbar">
+
+            <strong>APEX GRID Yönetim Paneli</strong>
+
+            <span class="badge bg-red-lt">
+                DEMO ADMIN
+            </span>
+
+        </header>
+
+
+        <main class="admin-content">
+
+            <p class="text-danger fw-bold">
+                APEX GRID / ŞAMPİYONA YÖNETİMİ
+            </p>
+
+            <h1 class="mb-3">
+                2026 Şampiyona Puan Yönetimi
+            </h1>
+
+            <p class="text-secondary mb-4">
+
+                Pilot ve takım puanlarını buradan
+                düzenleyebilirsiniz.
+
+                Kaydedilen puanlar kullanıcı sayfasında
+                otomatik olarak sıralanır.
+
+            </p>
+
+
+            <!-- BILGI -->
+
+            <div class="alert alert-info mb-4">
+
+                Bu sistem eğitim amaçlıdır.
+
+                Puanlar resmî Formula 1 sitesinden
+                otomatik olarak güncellenmez.
+
+            </div>
+
+
+            <!-- PUAN FORMU -->
+
+            <form id="pointsForm">
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-12 col-sm-6">
+
+                        <label for="updatedAt"
+                               class="form-label">
+
+                            Son Güncelleme Tarihi
+
+                        </label>
+
+                        <input type="date"
+                               id="updatedAt"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+
+                    <div class="col-12 col-sm-6 d-flex
+                                align-items-end gap-2 flex-wrap">
+
+                        <button type="submit"
+                                class="btn btn-danger">
+
+                            Tüm Puanları Kaydet
+
+                        </button>
+
+                        <button type="button"
+                                id="resetPoints"
+                                class="btn btn-outline-warning">
+
+                            Varsayılan Puanlara Dön
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- KAYDETME MESAJI -->
+
+                <div id="status"
+                     aria-live="polite">
+                </div>
+
+
+                <!-- TABLOLAR -->
+
+                <div class="row row-cards">
+
+                    <!-- PILOTLAR -->
+
+                    <div class="col-12 col-xl-7">
+
+                        <section class="card points-card">
+
+                            <div class="card-header">
+
+                                <h2 class="card-title">
+                                    Pilot Puanları
+                                </h2>
+
+                            </div>
+
+                            <div class="table-responsive">
+
+                                <table class="table card-table">
+
+                                    <thead>
+
+                                        <tr>
+                                            <th>Pilot</th>
+                                            <th>Takım</th>
+                                            <th>Puan</th>
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody id="driverEditor"></tbody>
+
+                                </table>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+
+                    <!-- TAKIMLAR -->
+
+                    <div class="col-12 col-xl-5">
+
+                        <section class="card points-card">
+
+                            <div class="card-header">
+
+                                <h2 class="card-title">
+                                    Takım Puanları
+                                </h2>
+
+                            </div>
+
+                            <div class="table-responsive">
+
+                                <table class="table card-table">
+
+                                    <thead>
+
+                                        <tr>
+                                            <th>Takım</th>
+                                            <th>Puan</th>
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody id="teamEditor"></tbody>
+
+                                </table>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+
+            <a href="../pages/standings.html"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-outline-info mt-4">
+
+                Kullanıcı Puan Tablosunu Aç ↗
+
+            </a>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/js/tabler.min.js"></script>
+
+<script src="../assets/js/standings-data.js"></script>
+
+<script src="../assets/js/admin-menu.js"></script>
+
+
+<script>
+
+    (function () {
+
+        const dataSystem = window.apexStandings;
+
+        let data = dataSystem.get();
+
+
+        function get(id) {
+
+            return document.getElementById(id);
+
+        }
+
+
+        function createCell(row, text) {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = String(text);
+
+            row.appendChild(cell);
+
+            return cell;
+
+        }
+
+
+        // =====================================
+        // PUAN DUZENLEME ALANLARI
+        // =====================================
+
+        function renderEditors() {
+
+            get("driverEditor").replaceChildren();
+
+            get("teamEditor").replaceChildren();
+
+            get("updatedAt").value = data.updatedAt;
+
+
+            // PILOTLAR
+
+            data.drivers.forEach(function (driver, index) {
+
+                const row = document.createElement("tr");
+
+                createCell(row, driver.name);
+
+                createCell(row, driver.team);
+
+                const cell = createCell(row, "");
+
+
+                const input = document.createElement("input");
+
+                input.type = "number";
+
+                input.min = "0";
+
+                input.step = "1";
+
+                input.required = true;
+
+                input.value = driver.points;
+
+                input.className =
+                    "form-control form-control-sm points-input";
+
+                input.dataset.group = "drivers";
+
+                input.dataset.index = index;
+
+                input.setAttribute(
+                    "aria-label",
+                    driver.name + " puanı"
+                );
+
+
+                cell.appendChild(input);
+
+                get("driverEditor").appendChild(row);
+
+            });
+
+
+            // TAKIMLAR
+
+            data.teams.forEach(function (team, index) {
+
+                const row = document.createElement("tr");
+
+                createCell(row, team.name);
+
+                const cell = createCell(row, "");
+
+
+                const input = document.createElement("input");
+
+                input.type = "number";
+
+                input.min = "0";
+
+                input.step = "1";
+
+                input.required = true;
+
+                input.value = team.points;
+
+                input.className =
+                    "form-control form-control-sm points-input";
+
+                input.dataset.group = "teams";
+
+                input.dataset.index = index;
+
+                input.setAttribute(
+                    "aria-label",
+                    team.name + " puanı"
+                );
+
+
+                cell.appendChild(input);
+
+                get("teamEditor").appendChild(row);
+
+            });
+
+        }
+
+
+        // =====================================
+        // MESAJ GOSTER
+        // =====================================
+
+        function showMessage(text, success) {
+
+            const result = get("status");
+
+            result.className =
+                "alert " +
+                (success ? "alert-success" : "alert-danger");
+
+            result.textContent = text;
+
+        }
+
+
+        // =====================================
+        // KAYDET
+        // =====================================
+
+        get("pointsForm").addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+
+                try {
+
+                    const next =
+                        JSON.parse(JSON.stringify(data));
+
+                    next.updatedAt =
+                        get("updatedAt").value;
+
+
+                    const inputs =
+                        document.querySelectorAll(
+                            "[data-group][data-index]"
+                        );
+
+
+                    inputs.forEach(function (input) {
+
+                        const points = Number(input.value);
+
+                        if (
+                            !Number.isInteger(points) ||
+                            points < 0
+                        ) {
+
+                            throw new Error(
+                                "Geçersiz puan: " +
+                                input.getAttribute("aria-label")
+                            );
+
+                        }
+
+                        const group = input.dataset.group;
+
+                        const index = Number(
+                            input.dataset.index
+                        );
+
+                        next[group][index].points = points;
+
+                    });
+
+
+                    dataSystem.save(next);
+
+                    data = next;
+
+                    showMessage(
+                        "Puanlar başarıyla kaydedildi.",
+                        true
+                    );
+
+
+                } catch (error) {
+
+                    showMessage(error.message, false);
+
+                }
+
+            }
+        );
+
+
+        // =====================================
+        // VARSAYILAN PUANLARA DON
+        // =====================================
+
+        get("resetPoints").addEventListener(
+            "click",
+            function () {
+
+                const approved = confirm(
+                    "Bütün puanlar başlangıç " +
+                    "değerlerine dönsün mü?"
+                );
+
+                if (!approved) {
+                    return;
+                }
+
+                dataSystem.reset();
+
+                data = dataSystem.get();
+
+                renderEditors();
+
+                showMessage(
+                    "Varsayılan puanlar geri yüklendi.",
+                    true
+                );
+
+            }
+        );
+
+
+        // ILK YUKLEME
+
+        renderEditors();
+
+    })();
+
+</script>
+
+</body>
+</html>

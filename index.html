@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+            content="width=device-width, initial-scale=1.0">
+        <title>APEX GRID | Ana Sayfa</title>
+        
+        <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/css/tabler.min.css">
+        <link rel="stylesheet" href="assets/css/style.css">
+        <script src="assets/js/news-seed.js"></script>
+    </head>
+    <body>
+        <header class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container-xl">
+                <a class="navbar-brand text-white" href="index.html">
+                    APEX GRID
+                </a>
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainMenu"
+                    aria-controls="mainMenu"
+                    aria-expanded="false"
+                    aria-label="Menüyü aç"
+                >
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <nav class="collapse navbar-collapse" id="mainMenu" aria-label="Ana menü">
+                    <div class="navbar-nav ms-auto">
+                        <a class="nav-link active" href="index.html" aria-current="page">
+                            Ana Sayfa
+                        </a>
+                        <a class="nav-link" href="pages/calendar.html">Yarışlar</a>
+                        <a class="nav-link" href="pages/drivers.html">Pilotlar</a>
+                        <a class="nav-link" href="pages/about.html">Hakkımızda</a>
+                        <a class="nav-link" href="pages/mission-vision.html">Misyon-Vizyon</a>
+                        <a class="nav-link" href="pages/statistics.html">İstatistikler</a>
+                        <a class="nav-link" href="pages/products.html">Ürünlerimiz</a>
+<!-- BİRİMLERİMİZ AÇILIR MENÜ -->
+<div class="nav-item dropdown">
+
+    <button
+        type="button"
+        class="nav-link dropdown-toggle"
+        data-bs-toggle="dropdown"
+        aria-expanded="false">
+        Birimlerimiz
+    </button>
+
+    <div class="dropdown-menu">
+
+        <a class="dropdown-item" href="pages/units.html">
+            Tüm Birimler
+        </a>
+
+        <a class="dropdown-item" href="pages/drivers.html">
+            Yarış ve Pilot İçerikleri
+        </a>
+
+        <a class="dropdown-item" href="pages/statistics.html">
+            Veri ve İstatistik
+        </a>
+
+        <a class="dropdown-item" href="pages/products.html">
+            APEX Collection
+        </a>
+
+    </div>
+
+</div>
+                        <a class="nav-link" href="pages/contact.html">İletişim</a>
+                    </div>
+                </nav>
+            </div>
+        </header>
+        <main class="container-xl py-5">
+            <section class="py-5 apex-hero">
+                <p class="text-danger fw-bold">
+                    MOTORSPORT & RACING CULTURE
+                </p>
+                <h1 class="display-1 fw-bold">
+                    APEX GRID
+                </h1>
+                <p class="lead mt-3">
+                    Formula 1 dünyası, yarış istatistikleri ve motor sporları koleksiyonları
+                </p>
+                <a href="#" class="btn btn-danger mt-3">
+                    Yarışları Keşfet
+                </a>
+            </section>
+            <section class="py-5" aria-labelledby="urunBaslik">
+                <h2 id="urunBaslik" class="mb-4">
+                    Öne Çıkan Ürünler
+                </h2>
+                <div
+                    id="productSlider"
+                    class="carousel slide"
+                    data-bs-ride="carousel"
+                    data-bs-interval="4500"
+                    data-bs-pause="hover"
+                >
+                    <div class="carousel-indicators">
+                        <button type="button"
+                            data-bs-target="#productSlider"
+                            data-bs-slide-to="0"
+                            class="active"
+                            aria-current="true"
+                            aria-label="Birinci ürün">
+                        </button>
+                        <button type="button"
+                            data-bs-target="#productSlider"
+                            data-bs-slide-to="1"
+                            aria-label="İkinci ürün">
+                        </button>
+                        <button type="button"
+                            data-bs-target="#productSlider"
+                            data-bs-slide-to="2"
+                            aria-label="Üçüncü ürün">
+                        </button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <a href="pages/product-detail.html?id=tshirt" class="product-slide">
+                                <div class="product-slide-content">
+                                    <span class="text-danger fw-bold">
+                                        APEX COLLECTION
+                                    </span>
+                                    <h3>APEX Racing T-Shirt</h3>
+                                    <p>
+                                        Yarış kültüründen ilham alan modern ve sportif tasarım.
+                                    </p>
+                                    <strong>649 TL</strong>
+                                    <span class="product-link">Ürünü İncele → </span>
+                                </div>
+                                <div class="product-slide-image tshirt">
+                                    APEX / TEE
+                                </div>
+                            </a>
+                        </div>
+                        <div class="carousel-item">
+                            <a href="pages/product-detail.html?id=hoodie" class="product-slide">
+                                <div class="product-slide-content">
+                                    <span class="text-danger fw-bold">
+                                        APEX COLLECTION
+                                    </span>
+                                    <h3>APEX Motorsport Hoodie</h3>
+                                    <p>
+                                        Motor sporları tutkunları için özel tasarlanmış sweatshirt.
+                                    </p>
+                                    <strong>1.299 TL</strong>
+                                    <span class="product-link">Ürünü İncele → </span>
+                                </div>
+                                <div class="product-slide-image hoodie">
+                                    APEX / HOODIE
+                                </div>
+                            </a>
+                    </div>
+                    <div class="carousel-item">
+                            <a href="pages/product-detail.html?id=cap" class="product-slide">
+                                <div class="product-slide-content">
+                                    <span class="text-danger fw-bold">
+                                        APEX COLLECTION
+                                    </span>
+                                    <h3>APEX Racing Cap</h3>
+                                    <p>
+                                       Günlük kullanım için sportif yarış temalı şapka.
+                                    </p>
+                                    <strong>399 TL</strong>
+                                    <span class="product-link">Ürünü İncele → </span>
+                                </div>
+                                <div class="product-slide-image cap">
+                                    APEX / CAP
+                                </div>
+                            </a>
+                    </div>
+                </div>
+                <button class="carousel-control-prev"
+                        type="button"
+                        data-bs-target="#productSlider"
+                        data-bs-slide="prev"
+                        aria-label="Önceki ürün">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                </button>
+                <button class="carousel-control-next"
+                        type="button"
+                        data-bs-target="#productSlider"
+                        data-bs-slide="next"
+                        aria-label="Sonraki ürün">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                </button>
+                </div>
+            </section>
+            <!-- DUYURULAR -->
+<section class="py-5" aria-labelledby="announcementsTitle">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <p class="text-danger fw-bold mb-2">APEX GRID</p>
+            <h2 id="announcementsTitle" class="mb-0">Son Duyurular</h2>
+        </div>
+
+        <a href="pages/announcements.html" class="btn btn-outline-light">
+            Daha Fazla →
+        </a>
+    </div>
+
+<div id="homeAnnouncementGrid" class="row g-3">
+
+    </div>
+
+</section>
+        </main>
+
+        <!-- DUYURU MODAL PENCERESI -->
+<div
+    class="modal fade"
+    id="announcementModal"
+    tabindex="-1"
+    aria-labelledby="announcementModalTitle"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2 class="modal-title" id="announcementModalTitle">
+                    Duyuru Detayı
+                </h2>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Kapat">
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <p
+                    id="announcementModalDate"
+                    class="text-danger fw-bold">
+                </p>
+
+                <p id="announcementModalContent"></p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+                    Kapat
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+        <footer class="border-top py-4">
+            <div class="container-xl">
+                <p class="mb-0 text-secondary">
+                    © 2026 APEX GRID |
+                    Eğitim Amaçlı Web Tasarımı Projesi
+                </p>
+
+            </div>
+
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/js/tabler.min.js"></script>
+        <script src="assets/js/catalog.js"></script>
+        <script>
+            const announcementModal = document.getElementById("announcementModal");
+
+            announcementModal.addEventListener("show.bs.modal", function(event) {
+
+                const clickedButton = event.relatedTarget;
+
+                const title = clickedButton.getAttribute("data-title");
+                const date = clickedButton.getAttribute("data-date");
+                const content = clickedButton.getAttribute("data-content");
+
+                document.getElementById("announcementModalTitle").textContent = title;
+                document.getElementById("announcementModalDate").textContent = date;
+                document.getElementById("announcementModalContent").textContent = content;
+
+    });
+    // ADMIN DUYURULARINI ANA SAYFAYA EKLE
+
+const homeAnnouncementGrid =
+    document.getElementById("homeAnnouncementGrid");
+
+let homeAdminAnnouncements = [];
+
+try {
+    const savedData = JSON.parse(
+        localStorage.getItem("apexAdminAnnouncements") || "[]"
+    );
+
+    if (Array.isArray(savedData)) {
+        homeAdminAnnouncements = savedData;
+    }
+
+} catch (error) {
+    console.error("Duyurular okunamadı:", error);
+}
+
+
+// DUYURULARI OLUSTUR
+
+homeAdminAnnouncements
+    .sort(function(a, b) {
+        return b.date.localeCompare(a.date);
+    })
+    .forEach(function(item) {
+
+        if (!item.title || !item.date || !item.content) {
+            return;
+        }
+
+        const column = document.createElement("div");
+        column.className = "col-12 col-md-6 col-lg-4";
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+
+        button.className =
+            "card announcement-card w-100 h-100 text-start";
+
+        button.setAttribute("data-bs-toggle", "modal");
+        button.setAttribute("data-bs-target", "#announcementModal");
+
+        const dateText = new Date(
+            item.date + "T00:00:00"
+        ).toLocaleDateString("tr-TR", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+
+        button.dataset.title = item.title;
+        button.dataset.date = dateText;
+        button.dataset.content = item.content;
+
+        const body = document.createElement("span");
+        body.className = "card-body d-block";
+
+        const date = document.createElement("span");
+        date.className = "announcement-date";
+        date.textContent = dateText;
+
+        const title = document.createElement("span");
+        title.className = "announcement-title";
+        title.textContent = item.title;
+
+        const description = document.createElement("span");
+        description.className = "announcement-description";
+
+        description.textContent =
+            item.content.length > 80
+                ? item.content.slice(0, 80) + "..."
+                : item.content;
+
+        const link = document.createElement("span");
+        link.className = "announcement-link";
+        link.textContent = "Detayları Gör →";
+
+        body.appendChild(date);
+        body.appendChild(title);
+        body.appendChild(description);
+        body.appendChild(link);
+
+        button.appendChild(body);
+        column.appendChild(button);
+
+        homeAnnouncementGrid.appendChild(column);
+
+    });
+</script>
+
+<script src="assets/js/site-layout.js"></script>
+</body>
+</html>

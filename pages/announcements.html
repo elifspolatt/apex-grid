@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tüm Duyurular | APEX GRID</title>
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/css/tabler.min.css">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="../assets/js/news-seed.js"></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-xl">
+
+            <a class="navbar-brand text-white" href="../index.html">
+                APEX GRID
+            </a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainMenu"
+                aria-controls="mainMenu"
+                aria-expanded="false"
+                aria-label="Menüyü aç">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <nav class="collapse navbar-collapse"
+                 id="mainMenu"
+                 aria-label="Ana menü">
+
+                <div class="navbar-nav ms-auto">
+
+                    <a class="nav-link" href="../index.html">
+                        Ana Sayfa
+                    </a>
+
+                    <a class="nav-link" href="#">
+                        Yarışlar
+                    </a>
+
+                    <a class="nav-link" href="#">
+                        İstatistikler
+                    </a>
+
+                    <a class="nav-link" href="#">
+                        Ürünlerimiz
+                    </a>
+
+                    <a class="nav-link active"
+                       href="announcements.html">
+                        Duyurular
+                    </a>
+
+                    <a class="nav-link" href="#">
+                        İletişim
+                    </a>
+
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+    <!-- ANA ICERIK -->
+    <main class="container-xl py-5">
+
+        <a href="../index.html"
+           class="text-secondary d-inline-block mb-4">
+            ← Ana Sayfaya Dön
+        </a>
+
+        <div class="mb-5">
+
+            <p class="text-danger fw-bold">
+                APEX GRID
+            </p>
+
+            <h1 class="display-5 fw-bold">
+                Tüm Duyurular
+            </h1>
+
+            <p class="text-secondary">
+                APEX GRID hakkındaki duyurular ve
+                koleksiyon tanıtımları.
+            </p>
+
+        </div>
+
+        <div id="announcementList" class="row g-4"></div>
+
+    </main>
+
+    <!-- MODAL -->
+    <div class="modal fade"
+         id="announcementModal"
+         tabindex="-1"
+         aria-labelledby="announcementModalTitle"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h2 class="modal-title"
+                        id="announcementModalTitle">
+                        Duyuru
+                    </h2>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Kapat">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <p id="announcementModalDate"
+                       class="text-danger fw-bold"></p>
+
+                    <p id="announcementModalContent"></p>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Kapat
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-top py-4">
+
+        <div class="container-xl">
+
+            <p class="mb-0 text-secondary">
+                © 2026 APEX GRID |
+                Eğitim Amaçlı Web Tasarımı Projesi
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- TABLER -->
+    <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/js/tabler.min.js"></script>
+
+    <script>
+
+        const announcements = [];
+        
+
+
+        // ADMIN PANELINDEN KAYDEDILEN DUYURULAR
+
+let adminAnnouncements = [];
+
+try {
+    const savedData = JSON.parse(
+        localStorage.getItem("apexAdminAnnouncements") || "[]"
+    );
+
+    if (Array.isArray(savedData)) {
+        adminAnnouncements = savedData;
+    }
+
+} catch (error) {
+    console.error("Duyurular okunamadı:", error);
+}
+
+// Admin duyurularini mevcut listeye ekle
+
+adminAnnouncements.forEach(function(item) {
+
+    if (!item.title || !item.date || !item.content) {
+        return;
+    }
+
+    announcements.push({
+        title: item.title,
+        date: item.date,
+        description: item.content.length > 80
+            ? item.content.slice(0, 80) + "..."
+            : item.content,
+        content: item.content
+    });
+
+});
+
+        // En yeni duyuruyu ilk siraya koy.
+        announcements.sort(function(a, b) {
+            return b.date.localeCompare(a.date);
+        });
+
+        const announcementList =
+            document.getElementById("announcementList");
+
+        announcements.forEach(function(announcement) {
+
+            const column = document.createElement("div");
+            column.className = "col-12 col-md-6 col-lg-4";
+
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className =
+                "card announcement-card w-100 h-100 text-start";
+
+            button.setAttribute("data-bs-toggle", "modal");
+            button.setAttribute("data-bs-target", "#announcementModal");
+
+            const dateText = new Date(
+                announcement.date + "T00:00:00"
+            ).toLocaleDateString("tr-TR", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+            button.dataset.title = announcement.title;
+            button.dataset.date = dateText;
+            button.dataset.content = announcement.content;
+
+            const body = document.createElement("span");
+            body.className = "card-body d-block";
+
+            const date = document.createElement("span");
+            date.className = "announcement-date";
+            date.textContent = dateText;
+
+            const title = document.createElement("span");
+            title.className = "announcement-title";
+            title.textContent = announcement.title;
+
+            const description = document.createElement("span");
+            description.className = "announcement-description";
+            description.textContent = announcement.description;
+
+            const link = document.createElement("span");
+            link.className = "announcement-link";
+            link.textContent = "Detayları Gör →";
+
+            body.appendChild(date);
+            body.appendChild(title);
+            body.appendChild(description);
+            body.appendChild(link);
+
+            button.appendChild(body);
+            column.appendChild(button);
+            announcementList.appendChild(column);
+
+        });
+
+        // Tiklanan duyuruyu modalda goster.
+        const announcementModal =
+            document.getElementById("announcementModal");
+
+        announcementModal.addEventListener(
+            "show.bs.modal",
+            function(event) {
+
+                const button = event.relatedTarget;
+
+                document.getElementById(
+                    "announcementModalTitle"
+                ).textContent = button.dataset.title;
+
+                document.getElementById(
+                    "announcementModalDate"
+                ).textContent = button.dataset.date;
+
+                document.getElementById(
+                    "announcementModalContent"
+                ).textContent = button.dataset.content;
+
+            }
+        );
+
+    </script>
+<script src="../assets/js/site-layout.js"></script>
+</body>
+</html>

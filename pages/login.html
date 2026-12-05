@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Giriş Yap | APEX GRID</title>
+
+    <!-- TABLER CSS -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/css/tabler.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/style.css"
+    >
+
+    <style>
+        body {
+            background:
+                radial-gradient(
+                    circle at top,
+                    #351719,
+                    #151515 60%
+                );
+            min-height: 100vh;
+        }
+
+        .login-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .login-brand {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .login-brand span {
+            color: #e10600;
+        }
+
+        .login-card {
+            border-top: 4px solid #e10600;
+        }
+
+        .login-card .card-body {
+            padding: 35px;
+        }
+
+        .login-button {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-wrapper">
+
+        <div class="login-container">
+
+            <!-- LOGO -->
+
+            <div class="login-brand">
+                APEX <span>GRID</span>
+            </div>
+
+            <!-- GİRİŞ KARTI -->
+
+            <section class="card login-card">
+
+                <div class="card-body">
+
+                    <p class="text-danger fw-bold mb-2">
+                        APEX GRID / ACCOUNT
+                    </p>
+
+                    <h1 class="h2 mb-3">
+                        Giriş Yap
+                    </h1>
+
+                    <p class="text-secondary mb-4">
+                        Yönetim paneline erişmek için
+                        demo hesap bilgilerinizi girin.
+                    </p>
+
+                    <!-- GİRİŞ FORMU -->
+
+                    <form id="loginForm">
+
+                        <div class="mb-3">
+
+                            <label
+                                for="loginEmail"
+                                class="form-label">
+
+                                E-posta Adresi
+
+                            </label>
+
+                            <input
+                                type="email"
+                                id="loginEmail"
+                                class="form-control"
+                                placeholder="E-posta adresiniz"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label
+                                for="loginPassword"
+                                class="form-label">
+
+                                Şifre
+
+                            </label>
+
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                class="form-control"
+                                placeholder="Şifreniz"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn btn-danger login-button">
+
+                            Giriş Yap →
+
+                        </button>
+
+                        <div
+                            id="loginResult"
+                            class="mt-3"
+                            role="status"
+                            aria-live="polite">
+                        </div>
+
+                    </form>
+
+                    <hr class="my-4">
+
+                    <p class="text-secondary small text-center mb-0">
+                        Yönetim paneline erişim yalnızca yetkili
+                        demo yöneticiler içindir.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- ANA SAYFAYA DÖN -->
+
+            <div class="text-center mt-4">
+
+                <a
+                    href="../index.html"
+                    class="text-secondary">
+
+                    ← Ana Sayfaya Dön
+
+                </a>
+
+            </div>
+
+            <p class="text-center text-secondary small mt-4">
+                © 2026 APEX GRID |
+                Eğitim Amaçlı Proje
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- TABLER JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/js/tabler.min.js"></script>
+
+    <!-- DEMO GİRİŞ İŞLEMİ -->
+
+    <script>
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const loginResult =
+            document.getElementById("loginResult");
+
+        loginForm.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+                const email =
+                    document.getElementById("loginEmail")
+                        .value.trim().toLowerCase();
+
+                const password =
+                    document.getElementById("loginPassword")
+                        .value;
+
+                // EĞİTİM AMAÇLI DEMO HESABI
+
+                if (
+                    email === "admin@apexgrid.demo" &&
+                    password === "Apex2026!"
+                ) {
+
+                    try {
+
+                        sessionStorage.setItem(
+                            "apexDemoAdmin",
+                            "true"
+                        );
+
+                        window.location.href =
+                            "../admin/index.html";
+
+                    } catch (error) {
+
+                        loginResult.className =
+                            "alert alert-danger mt-3";
+
+                        loginResult.textContent =
+                            "Demo oturumu başlatılamadı.";
+
+                    }
+
+                } else {
+
+                    loginResult.className =
+                        "alert alert-danger mt-3";
+
+                    loginResult.textContent =
+                        "E-posta veya şifre hatalı.";
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>

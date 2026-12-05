@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Pist Detayı | APEX GRID</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/css/tabler.min.css">
+
+    <link rel="stylesheet"
+          href="../assets/css/style.css">
+
+    <style>
+
+        .circuit-detail-card {
+            border-top: 3px solid #e10600;
+        }
+
+        .circuit-detail-map {
+            background: radial-gradient(
+                circle at center,
+                #303039,
+                #141418
+            );
+
+            border: 1px solid #383838;
+            border-radius: 15px;
+
+            min-height: 350px;
+            padding: 30px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .circuit-detail-map img {
+            width: 100%;
+            max-width: 650px;
+            height: 350px;
+            object-fit: contain;
+
+            filter:
+                drop-shadow(0 0 2px white)
+                drop-shadow(0 0 8px rgba(225, 6, 0, 0.6));
+        }
+
+        .circuit-stat {
+            border-top: 3px solid #e10600;
+            height: 100%;
+        }
+
+        .circuit-stat-value {
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        @media (max-width: 576px) {
+
+            .circuit-detail-map {
+                min-height: 230px;
+                padding: 15px;
+            }
+
+            .circuit-detail-map img {
+                height: 230px;
+            }
+
+        }
+
+        /* PİST DETAY SAYFASI - YAZI DÜZENLEMELERİ */
+
+        #circuitDescription {
+            font-size: 18px;
+            line-height: 1.9;
+            color: #d4d4dc !important;
+        }
+
+        .circuit-detail-card .card-title {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .circuit-detail-card .card-body > p {
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .circuit-stat-value {
+            font-size: 29px;
+            font-weight: 800;
+        }
+
+        .circuit-stat .text-secondary {
+            font-size: 15px;
+        }
+
+        #circuitType {
+            font-size: 25px;
+            font-weight: 800;
+            line-height: 1.3;
+            color: #ffffff;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- ORTAK MENÜ -->
+
+    <header class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-xl">
+            <a class="navbar-brand" href="../index.html">
+                APEX GRID
+            </a>
+        </div>
+    </header>
+
+
+    <main class="container-xl py-5">
+
+        <a href="calendar.html"
+           class="btn btn-outline-secondary mb-4">
+
+            ← Yarış Takvimine Dön
+
+        </a>
+
+
+        <!-- HATALI YARIŞ -->
+
+        <div id="circuitNotFound"
+             class="alert alert-warning d-none">
+
+            Aradığınız yarış bulunamadı.
+
+        </div>
+
+
+        <!-- PİST İÇERİĞİ -->
+
+        <div id="circuitContent">
+
+            <p class="text-danger fw-bold mb-2">
+                APEX GRID / CIRCUIT GUIDE
+            </p>
+
+            <h1 id="circuitTitle"
+                class="display-5 fw-bold mb-3">
+            </h1>
+
+            <p id="circuitRaceName"
+               class="text-secondary fs-4">
+            </p>
+
+
+            <!-- BÜYÜK PİST ÇİZİMİ -->
+
+            <section class="card circuit-detail-card mb-4">
+
+                <div class="card-body">
+
+                    <div class="circuit-detail-map">
+
+                        <img id="circuitImage"
+                             alt="Pist çizimi"
+                             class="d-none">
+
+                        <p id="circuitImageMissing"
+                           class="text-secondary mb-0 d-none">
+
+                            Pist çizimi bulunamadı.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- İSTATİSTİK KARTLARI -->
+
+            <div class="row row-cards mb-4">
+
+                <div class="col-12 col-sm-6 col-lg-3">
+
+                    <div class="card circuit-stat">
+
+                        <div class="card-body">
+
+                            <div class="text-secondary mb-2">
+                                Pist Uzunluğu
+                            </div>
+
+                            <div id="circuitLength"
+                                 class="circuit-stat-value">
+                                —
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-12 col-sm-6 col-lg-3">
+
+                    <div class="card circuit-stat">
+
+                        <div class="card-body">
+
+                            <div class="text-secondary mb-2">
+                                Viraj Sayısı
+                            </div>
+
+                            <div id="circuitTurns"
+                                 class="circuit-stat-value">
+                                —
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-12 col-sm-6 col-lg-3">
+
+                    <div class="card circuit-stat">
+
+                        <div class="card-body">
+
+                            <div class="text-secondary mb-2">
+                                Yarış Tur Sayısı
+                            </div>
+
+                            <div id="circuitLaps"
+                                 class="circuit-stat-value">
+                                —
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-12 col-sm-6 col-lg-3">
+
+                    <div class="card circuit-stat">
+
+                        <div class="card-body">
+
+                            <div class="text-secondary mb-2">
+                                Pist Türü
+                            </div>
+
+                            <div id="circuitType"
+                                 class="circuit-stat-value">
+                                —
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PİST HAKKINDA -->
+
+            <section class="card circuit-detail-card">
+
+                <div class="card-header">
+
+                    <h2 class="card-title">
+                        Pist Hakkında
+                    </h2>
+
+                </div>
+
+                <div class="card-body">
+
+                    <p id="circuitDescription"
+                       class="text-secondary">
+                    </p>
+
+                    <hr>
+
+                    <p>
+                        <strong>Grand Prix:</strong>
+                        <span id="circuitGP"></span>
+                    </p>
+
+                    <p>
+                        <strong>Sezon:</strong>
+                        <span id="circuitYear"></span>
+                    </p>
+
+                    <p>
+                        <strong>Yarış Tarihi:</strong>
+                        <span id="circuitDate"></span>
+                    </p>
+
+                    <p>
+                        <strong>Yarış Sırası:</strong>
+                        <span id="circuitRound"></span>
+                    </p>
+
+                    <a id="circuitSource"
+                       href="#"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-outline-danger mt-3 d-none">
+
+                        Pist Bilgilerinin Kaynağı ↗
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- ORTAK FOOTER -->
+
+    <footer class="footer border-top py-4">
+        <div class="container-xl">
+            <p class="text-secondary">
+                © 2026 APEX GRID
+            </p>
+        </div>
+    </footer>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.7.0/dist/js/tabler.min.js"></script>
+
+<script src="../assets/js/calendar-data.js"></script>
+
+<script src="../assets/js/circuit-maps.js"></script>
+
+<script src="../assets/js/site-layout.js"></script>
+
+<script>
+
+    // =========================================
+    // PİST BİLGİLERİ
+    // =========================================
+
+    // =============================================
+// APEX GRID - TÜM FORMULA 1 PİST BİLGİLERİ
+// 2026 VE 2027 SEZONLARI
+// =============================================
+
+// Veri sırası:
+// Pist adı, uzunluk, viraj, tur, tür, açıklama, kaynak
+
+const circuitData = [
+
+    // 1 - AVUSTRALYA
+    [
+        "Albert Park",
+        "5,278", 14, 58,
+        "Yarı kalıcı park pisti",
+        "Melbourne'deki Albert Park, göl çevresindeki hızlı virajları ve akıcı yapısıyla tanınır. Avustralya Grand Prix yarışlarına ev sahipliği yapar.",
+        "2026/australia"
+    ],
+
+    // 2 - ÇİN
+    [
+        "Şanghay",
+        "5,451", 16, 56,
+        "Kalıcı yarış pisti",
+        "Şanghay Uluslararası Pisti, uzun düzlükleri ve teknik virajlarıyla tanınır. Özellikle ilk viraj kompleksi pilotlar için oldukça zorlayıcıdır.",
+        "2026/china"
+    ],
+
+    // 3 - JAPONYA
+    [
+        "Suzuka",
+        "5,807", 18, 53,
+        "Kalıcı yarış pisti",
+        "Suzuka, sekiz şeklindeki yerleşimiyle Formula 1'in en özgün pistlerinden biridir. Hızlı virajları, S virajları ve 130R bölümüyle ünlüdür.",
+        "2026/japan"
+    ],
+
+    // 4 - MIAMI
+    [
+        "Miami International Autodrome",
+        "5,412", 19, 57,
+        "Yarı kalıcı yarış pisti",
+        "Miami International Autodrome, Hard Rock Stadium çevresinde oluşturulan modern bir yarış pistidir. Uzun düzlükler ve dar teknik bölümler içerir.",
+        "2026/miami"
+    ],
+
+    // 5 - KANADA
+    [
+        "Circuit Gilles Villeneuve",
+        "4,361", 14, 70,
+        "Yarı kalıcı yarış pisti",
+        "Montreal'deki Circuit Gilles Villeneuve, sert frenleme noktaları ve Şampiyonlar Duvarı olarak bilinen bölümüyle tanınır.",
+        "2026/canada"
+    ],
+
+    // 6 - MONAKO
+    [
+        "Circuit de Monaco",
+        "3,337", 19, 78,
+        "Şehir pisti",
+        "Monako Pisti, Monte Carlo sokaklarında kurulur. Dar yolları, keskin virajları ve bariyerlere yakın sürüşüyle Formula 1'in en ünlü pistlerinden biridir.",
+        "2026/monaco"
+    ],
+
+    // 7 - BARCELONA
+    [
+        "Circuit de Barcelona-Catalunya",
+        "4,657", 14, 66,
+        "Kalıcı yarış pisti",
+        "Barcelona-Katalonya Pisti, hızlı ve orta hızlı virajlarıyla tanınır. Aerodinamik performansı değerlendirmek için önemli bir pisttir.",
+        "2026/barcelona-catalunya"
+    ],
+
+    // 8 - AVUSTURYA
+    [
+        "Red Bull Ring",
+        "4,326", 10, 71,
+        "Kalıcı yarış pisti",
+        "Avusturya'daki Red Bull Ring, dağlık manzarası, yükseklik değişimleri ve sert frenleme noktalarıyla dikkat çeker.",
+        "2026/austria"
+    ],
+
+    // 9 - BÜYÜK BRİTANYA
+    [
+        "Silverstone",
+        "5,891", 18, 52,
+        "Kalıcı yarış pisti",
+        "Silverstone, Formula 1 tarihinin en önemli pistlerinden biridir. Maggotts, Becketts ve Copse gibi hızlı virajlarıyla ünlüdür.",
+        "2026/great-britain"
+    ],
+
+    // 10 - BELÇİKA
+    [
+        "Spa-Francorchamps",
+        "7,004", 19, 44,
+        "Kalıcı yarış pisti",
+        "Spa-Francorchamps, Eau Rouge ve Raidillon virajlarıyla tanınır. Uzun pist yapısı ve değişken hava koşulları yarışları zorlaştırır.",
+        "2026/belgium"
+    ],
+
+    // 11 - MACARİSTAN
+    [
+        "Hungaroring",
+        "4,381", 14, 70,
+        "Kalıcı yarış pisti",
+        "Budapeşte yakınlarındaki Hungaroring, dar yapısı ve arka arkaya gelen teknik virajlarıyla tanınır. Pilotlardan yüksek hassasiyet ister.",
+        "2026/hungary"
+    ],
+
+    // 12 - HOLLANDA
+    [
+        "Zandvoort",
+        "4,259", 14, 72,
+        "Kalıcı yarış pisti",
+        "Zandvoort, deniz kıyısındaki kum tepeleri arasında yer alır. Eğimli virajları ve dar yapısıyla dikkat çeker.",
+        "2026/netherlands"
+    ],
+
+    // 13 - İTALYA
+    [
+        "Monza",
+        "5,793", 11, 53,
+        "Kalıcı yarış pisti",
+        "Monza, Formula 1'in hız tapınağı olarak bilinir. Uzun düzlükleri ve düşük yere basma kuvveti gereksinimiyle yüksek hızlara ulaşılır.",
+        "2026/italy"
+    ],
+
+    // 14 - MADRİD
+    [
+        "Madrid",
+        "5,414", 22, 57,
+        "Karma yarış pisti",
+        "Madring, Madrid'de yer alan ve şehir yollarıyla kalıcı pist bölümlerini birleştiren bir yarış alanıdır. Eğimli La Monumental virajıyla dikkat çeker.",
+        "2026/spain"
+    ],
+
+    // 15 - AZERBAYCAN
+    [
+        "Bakü",
+        "6,003", 20, 51,
+        "Şehir pisti",
+        "Bakü Şehir Pisti, tarihi kent merkezindeki dar virajları ve uzun düzlükleriyle tanınır. Özellikle kale çevresindeki bölüm pilotlar için zorludur.",
+        "2026/azerbaijan"
+    ],
+
+    // 16 - MALEZYA / SEPANG
+    [
+        "Sepang International Circuit",
+        "5,543", 15, 56,
+        "Kalıcı yarış pisti",
+        "Sepang Uluslararası Pisti, Malezya'da bulunur. Uzun düzlükleri, geniş virajları ve sıcak, yağışlı hava koşullarıyla tanınır.",
+        "2026/bahrain"
+    ],
+
+    // 17 - SİNGAPUR
+    [
+        "Marina Bay",
+        "4,927", 19, 62,
+        "Şehir pisti",
+        "Marina Bay, Singapur sokaklarında bulunan ve gece yarışlarıyla tanınan bir pisttir. Dar virajları ve sıcak hava koşulları yarışları zorlaştırır.",
+        "2026/singapore"
+    ],
+
+    // 18 - ABD / AUSTIN
+    [
+        "Austin",
+        "5,513", 20, 56,
+        "Kalıcı yarış pisti",
+        "Circuit of The Americas, Austin'de bulunur. İlk virajındaki yükselti değişimi ve hızlı S virajlarıyla tanınır.",
+        "2026/united-states"
+    ],
+
+    // 19 - MEKSİKA
+    [
+        "Mexico City",
+        "4,304", 17, 71,
+        "Kalıcı yarış pisti",
+        "Autódromo Hermanos Rodríguez, Mexico City'de yüksek rakımda yer alır. Stadyum bölümü ve uzun ana düzlüğüyle ünlüdür.",
+        "2026/mexico"
+    ],
+
+    // 20 - BREZİLYA
+    [
+        "Interlagos",
+        "4,309", 15, 71,
+        "Kalıcı yarış pisti",
+        "Interlagos, São Paulo'da yer alan tarihi bir Formula 1 pistidir. Saat yönünün tersine sürülür ve değişken hava koşullarıyla bilinir.",
+        "2026/brazil"
+    ],
+
+    // 21 - LAS VEGAS
+    [
+        "Las Vegas",
+        "6,201", 17, 50,
+        "Şehir pisti",
+        "Las Vegas Strip Circuit, şehrin ünlü caddelerinde oluşturulan hızlı bir pisttir. Uzun düzlükleri ve gece yarışı atmosferiyle dikkat çeker.",
+        "2026/las-vegas"
+    ],
+
+    // 22 - KATAR
+    [
+        "Lusail",
+        "5,419", 16, 57,
+        "Kalıcı yarış pisti",
+        "Lusail Uluslararası Pisti, Katar'da bulunur. Akıcı ve hızlı virajlarıyla sürücülerden yüksek konsantrasyon ister.",
+        "2026/qatar"
+    ],
+
+    // 23 - ABU DABİ
+    [
+        "Yas Marina",
+        "5,281", 16, 58,
+        "Kalıcı yarış pisti",
+        "Yas Marina Circuit, Abu Dabi'deki Yas Adası'nda bulunur. Uzun düzlükleri, teknik virajları ve gün batımında başlayan yarışlarıyla tanınır.",
+        "2026/united-arab-emirates"
+    ],
+
+    // 24 - BAHREYN / SAKHIR
+    [
+        "Sakhir",
+        "5,412", 15, 57,
+        "Kalıcı yarış pisti",
+        "Bahreyn Uluslararası Pisti, Sakhir çöl bölgesinde bulunur. Sert frenleme noktaları ve lastik aşınmasını etkileyen zemin yapısıyla tanınır.",
+        "2025/bahrain"
+    ],
+
+    // 25 - SUUDİ ARABİSTAN
+    [
+        "Cidde",
+        "6,174", 27, 50,
+        "Şehir pisti",
+        "Cidde Corniche Pisti, Kızıldeniz kıyısında oluşturulmuş hızlı bir şehir pistidir. Çok sayıda viraj ve yüksek hız gerektiren bölümler içerir.",
+        "2025/saudi-arabia"
+    ],
+
+    // 26 - PORTEKİZ
+    [
+        "Portimão",
+        "4,653", 15, "66 (2021)",
+        "Kalıcı yarış pisti",
+        "Autódromo Internacional do Algarve, Portimão yakınlarında yer alır. Belirgin yükselti değişimleri ve kör virajlarıyla tanınır. Tur sayısı 2021 F1 yarışına aittir.",
+        "2027/portugal"
+    ],
+
+    // 27 - TÜRKİYE
+    [
+        "İstanbul Park",
+        "5,338", 14, "58 (2021)",
+        "Kalıcı yarış pisti",
+        "İstanbul Park, İstanbul'un Tuzla bölgesinde bulunan bir yarış pistidir. Saat yönünün tersine sürülen pistin en ünlü bölümü, çok apeksli 8. virajdır. Tur sayısı 2021 F1 yarışına aittir.",
+        "2021/turkey"
+    ]
+
+];
+
+
+// =============================================
+// BİLGİLERİ SAYFANIN KULLANDIĞI YAPIYA DÖNÜŞTÜR
+// =============================================
+
+    const circuitInformation = {};
+
+    circuitData.forEach(function (item) {
+
+        const name = item[0];
+
+        circuitInformation[name] = {
+
+            length: item[1] + " km",
+
+            turns: String(item[2]),
+
+            laps: String(item[3]),
+
+            type: item[4],
+
+            description: item[5],
+
+            source:
+                "https://www.formula1.com/en/racing/" + item[6]
+
+        };
+
+    });
+
+
+    // =============================================
+    // AYNI PİSTİN FARKLI İSİMLERİNİ EŞLEŞTİR
+    // =============================================
+
+    // 2026 ve 2027 takvimlerinde bazı pistler
+    // farklı adlarla yazılmış. Bu eşleştirmeler
+    // sayesinde aynı bilgiler tekrar kullanılacak.
+
+    const circuitAliases = {
+
+        "Miami": "Miami International Autodrome",
+
+        "Montreal": "Circuit Gilles Villeneuve",
+
+        "Monako": "Circuit de Monaco",
+
+        "Spielberg": "Red Bull Ring",
+
+        "Budapeşte": "Hungaroring",
+
+        "Malezya": "Sepang International Circuit",
+
+        "Şanghay Uluslararası Pisti": "Şanghay",
+
+        "Madring": "Madrid"
+
+    };
+
+
+    Object.entries(circuitAliases).forEach(
+        function ([alias, original]) {
+
+            circuitInformation[alias] =
+                circuitInformation[original];
+
+        }
+    );
+
+    // =========================================
+    // ADRESTEN YARIŞI BUL
+    // =========================================
+
+    const params = new URLSearchParams(
+        window.location.search
+    );
+
+    const year = Number(params.get("year"));
+
+    const round = Number(params.get("round"));
+
+    const calendars = window.apexGetCalendars();
+
+    const races = calendars[year];
+
+    const validRace =
+        [2026, 2027].includes(year) &&
+        Number.isInteger(round) &&
+        round >= 1 &&
+        Array.isArray(races) &&
+        round <= races.length;
+
+
+    if (!validRace) {
+
+        document.getElementById("circuitContent")
+            .classList.add("d-none");
+
+        document.getElementById("circuitNotFound")
+            .classList.remove("d-none");
+
+    } else {
+
+        const race = races[round - 1];
+
+        const gpName = race[0];
+
+        const raceDate = race[1];
+
+        const trackName = race[2];
+
+        const information =
+            circuitInformation[trackName] || {};
+
+
+        // =====================================
+        // BAŞLIK
+        // =====================================
+
+        // BAHREYN GRAND PRIX ÖZEL BAŞLIĞI
+
+let displayTitle = trackName;
+
+if (
+    year === 2026 &&
+    gpName.includes("Bahreyn") &&
+    trackName === "Sepang International Circuit"
+) {
+    displayTitle = "Bahreyn (Malezya)";
+}
+
+// SAYFA BAŞLIĞI
+
+document.title =
+    displayTitle + " | APEX GRID";
+
+document.getElementById("circuitTitle")
+    .textContent = displayTitle;
+
+        document.getElementById("circuitRaceName")
+            .textContent = gpName + " Grand Prix";
+
+
+        // =====================================
+        // PİST GÖRSELİ
+        // =====================================
+
+        const image =
+            document.getElementById("circuitImage");
+
+        const missingImage =
+            document.getElementById("circuitImageMissing");
+
+        const imageUrl =
+            window.apexGetCircuitMap(trackName);
+
+
+        if (imageUrl) {
+
+            image.onload = function () {
+
+                image.classList.remove("d-none");
+
+            };
+
+            image.onerror = function () {
+
+                image.classList.add("d-none");
+
+                missingImage.classList.remove("d-none");
+
+            };
+
+            image.alt =
+                trackName + " pistinin çizimi";
+
+            image.src = imageUrl;
+
+        } else {
+
+            missingImage.classList.remove("d-none");
+
+        }
+
+
+        // =====================================
+        // İSTATİSTİKLER
+        // =====================================
+
+        document.getElementById("circuitLength")
+            .textContent = information.length || "—";
+
+        document.getElementById("circuitTurns")
+            .textContent = information.turns || "—";
+
+        document.getElementById("circuitLaps")
+            .textContent = information.laps || "—";
+
+        document.getElementById("circuitType")
+            .textContent = information.type || "Belirtilmedi";
+
+
+        // =====================================
+        // AÇIKLAMA
+        // =====================================
+
+        document.getElementById("circuitDescription")
+            .textContent = information.description ||
+            "Bu pistin ayrıntılı teknik bilgileri " +
+            "henüz eklenmedi. Pist çizimini ve " +
+            "takvim bilgilerini inceleyebilirsiniz.";
+
+
+        // =====================================
+        // YARIŞ BİLGİLERİ
+        // =====================================
+
+        document.getElementById("circuitGP")
+            .textContent = gpName + " Grand Prix";
+
+        document.getElementById("circuitYear")
+            .textContent = String(year);
+
+        document.getElementById("circuitDate")
+            .textContent = raceDate + " " + year;
+
+        document.getElementById("circuitRound")
+            .textContent = "ROUND " + round;
+
+
+        // =====================================
+        // KAYNAK
+        // =====================================
+
+        if (information.source) {
+
+            const sourceButton =
+                document.getElementById("circuitSource");
+
+            sourceButton.href = information.source;
+
+            sourceButton.classList.remove("d-none");
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>
