@@ -19,7 +19,7 @@
 
         season: 2026,
 
-        updatedAt: "2026-11-29",
+        updatedAt: "2026-11-22",
 
         sourceDrivers: sourceDrivers,
 
