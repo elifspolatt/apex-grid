@@ -41,9 +41,3 @@ APEX-GRID/
 Bu çalışma eğitim amaçlı bir demo projedir. Sunucu tarafı yazılım ve gerçek ödeme altyapısı bulunmaz. Kullanıcı, sepet, sipariş ve yönetim işlemlerinde tarayıcının localStorage ve sessionStorage özelliklerinden yararlanılır; veriler farklı cihazlar arasında ortak bir veritabanına kaydedilmez. Formula 1 sıralama bilgileri de canlı API'den alınmaz; projeye eklenmiş belirli bir tarihe ait veriler kullanılır.
 Hazırlayan
 Elif Sena Polat
-Öğrenci No: 241307084
-Kocaeli Üniversitesi — TBL303 Web Tasarımı
-Bağlantılar
-- Canlı web sitesi
-- GitHub proje deposu
-- Tabler arayüz şablonu
